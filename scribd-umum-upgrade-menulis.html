@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#25272b">
+<title>Scribd Umum</title>
+<style>
+:root{--bg:#f6f2eb;--paper:#fffdf9;--ink:#29251f;--muted:#81796f;--accent:#9a654d;--line:#e8dfd4}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;animation:pageIn .65s ease both}
+@keyframes pageIn{from{opacity:0}to{opacity:1}}
+@keyframes riseIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes softFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes shimmer{0%{background-position:150% 0}100%{background-position:-150% 0}}
+@keyframes popIn{0%{opacity:0;transform:scale(.96)}100%{opacity:1;transform:scale(1)}}
+button,input,textarea,select{transition:background .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+button:hover{transform:translateY(-2px);box-shadow:0 5px 14px #513b2a20}
+button:active{transform:translateY(0) scale(.98)}
+input:focus,textarea:focus,select:focus{box-shadow:0 0 0 3px #9a654d20}
+
+header{padding:28px 22px 34px;text-align:center;background:linear-gradient(120deg,#e9ded0,#f2e8dc,#e7d8c8);background-size:200% 200%;animation:headerGlow 12s ease infinite;position:relative}
+@keyframes headerGlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+header h1{animation:riseIn .8s .1s both}
+header>p{animation:riseIn .8s .25s both}
+
+.topbar{max-width:1000px;margin:0 auto 24px;display:flex;justify-content:flex-end;position:relative}
+.account-btn{display:flex;align-items:center;gap:9px;background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:8px 13px 8px 8px;border-radius:30px;font:13px Arial,sans-serif}
+.avatar{width:30px;height:30px;border-radius:50%;background:var(--accent);color:white;display:grid;place-items:center;font:700 12px Arial,sans-serif}
+.account-menu{position:absolute;right:0;top:48px;width:min(290px,calc(100vw - 40px));z-index:5;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:0 12px 35px #46382a22}
+.account-menu[hidden]{display:none}
+.account-menu h3{font-size:21px;font-weight:400;margin:0 0 4px}
+.account-menu p{font:12px Arial,sans-serif;color:var(--muted);margin:0 0 12px}
+.account-menu .account-actions{display:flex;gap:8px;margin-top:14px}
+.account-menu button{font-size:12px;padding:10px 12px}
+header small{font:700 11px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(38px,7vw,64px);font-weight:400;margin:12px 0 8px}
+header p{font:15px Arial,sans-serif;color:#655d54;margin:0}
+nav.main-nav{max-width:1000px;margin:22px auto 0;padding:0 20px;display:flex;gap:10px;flex-wrap:wrap}
+.nav-btn{background:transparent;color:var(--accent);border:1px solid #cdb8a7;padding:10px 15px}
+.nav-btn.active{background:var(--accent);color:white}
+main{max-width:1000px;margin:24px auto;padding:0 20px;display:grid;grid-template-columns: minmax(0,1fr) 300px;gap:24px}
+.upload-box{background:#f8f3ed;border:1px dashed #cdb8a7;border-radius:10px;padding:14px;margin-top:12px}
+.upload-box input[type=file]{font-size:12px;padding:9px;background:white}
+.upload-help{font:12px/1.6 Arial,sans-serif;color:var(--muted);margin:8px 0 0}
+.hidden-section{display:none!important}
+.panel,.story{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px}
+.panel h2{font-size:24px;font-weight:400;margin:0 0 18px}
+label{display:block;font:12px Arial,sans-serif;font-weight:700;color:var(--muted);margin:14px 0 7px}
+input,textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:12px;background:#fffefa;color:var(--ink);font:15px Arial,sans-serif;outline:none}
+input:focus,textarea:focus{border-color:var(--accent)}textarea{min-height:180px;resize:vertical;line-height:1.6}
+button{border:0;border-radius:8px;padding:12px 17px;background:var(--accent);color:white;font-weight:700;cursor:pointer}
+button:hover{filter:brightness(.92)}button.secondary{background:#eee7df;color:#554b42}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.list-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.list-head h2{font-weight:400;font-size:27px;margin:0}
+#stories{display:grid;gap:13px}
+.story{animation:riseIn .45s both;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.story:hover{transform:translateY(-4px);box-shadow:0 12px 28px #49372912;border-color:#d6c4b4}
+.story:nth-child(2){animation-delay:.04s}.story:nth-child(3){animation-delay:.08s}.story:nth-child(4){animation-delay:.12s}
+.spotlight{background:linear-gradient(120deg,#f1e6da,#fffaf4,#eee0d2);background-size:200% 100%;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 16px;animation:riseIn .5s both}
+.spotlight small{font:700 10px Arial,sans-serif;letter-spacing:2px;color:var(--accent);text-transform:uppercase}
+.spotlight h3{font-size:21px;font-weight:400;margin:7px 0}
+.spotlight p{font:13px/1.5 Arial,sans-serif;color:var(--muted);margin:0 0 12px}
+.reader-progress{height:4px;background:var(--line);border-radius:9px;overflow:hidden;margin:15px 0}
+.reader-progress>span{height:100%;width:0;display:block;background:var(--accent);transition:width .12s linear}
+.reader{animation:popIn .25s ease both}
+.empty{animation:riseIn .4s both}
+.nav-btn.active{box-shadow:0 5px 14px #513b2a20}
+
+.story{padding:19px 20px}
+.story h3{font-size:23px;font-weight:400;margin:0 0 7px;overflow-wrap:anywhere}
+.meta{font:12px Arial,sans-serif;color:var(--muted);margin-bottom:12px}
+.excerpt{font-size:15px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.story-actions{display:flex;gap:8px;margin-top:15px}
+.story-actions button{font-size:12px;padding:8px 11px}
+.story-actions .delete{background:#f2e5e1;color:#8a4337}
+.empty{text-align:center;padding:42px 15px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:14px;font:14px Arial,sans-serif}
+#search{max-width:230px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}
+.toolbar select{flex:1;min-width:135px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 16px}
+.stat{background:#f4eee7;border-radius:9px;padding:11px;text-align:center}
+.stat strong{display:block;font-size:21px;font-weight:400;color:var(--accent)}
+.stat span{font:11px Arial,sans-serif;color:var(--muted)}
+.story-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.genre{display:inline-block;background:#f1e8df;color:#80543f;border-radius:20px;padding:4px 9px;font:11px Arial,sans-serif;margin:0 0 10px}
+.story-actions button{font-size:12px;padding:8px 11px}
+.reader-overlay{position:fixed;inset:0;background:#211b17aa;z-index:20;display:grid;place-items:center;padding:18px}
+.reader-overlay[hidden]{display:none}
+.reader{background:var(--paper);color:var(--ink);border-radius:14px;padding:26px;max-width:700px;width:100%;max-height:85vh;overflow:auto}
+.reader h2{font-weight:400;font-size:30px;margin:0 0 8px}
+.reader-content{white-space:pre-wrap;line-height:1.8;font-size:17px;margin-top:20px}
+body.dark{--bg:#201e1c;--paper:#2b2825;--ink:#f3ece4;--muted:#b7aaa0;--accent:#c28b6b;--line:#49413b;background:var(--bg)}
+body.dark header{background:#39312b}
+body.dark .stat,body.dark .upload-box{background:#38312c}
+body.dark input,body.dark textarea,body.dark select{background:#252220;color:var(--ink);border-color:var(--line)}
+body.dark .nav-btn{color:#e6b99d}body.dark .nav-btn.active{color:white}
+
+.writing-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;font:12px Arial,sans-serif;color:var(--muted)}
+.writing-tools button{padding:8px 11px;font-size:12px}
+.prompt-text{background:#f3e9df;border-left:3px solid var(--accent);padding:12px;margin:10px 0 0;border-radius:0 8px 8px 0;font:13px/1.6 Arial,sans-serif;color:#59483b}
+.reader-extra{border-top:1px solid var(--line);margin-top:25px;padding-top:18px}
+.reader-extra h3{font-weight:400;margin:14px 0 6px}
+.reader-tools{display:flex;gap:8px;flex-wrap:wrap}
+.reader-tools button{padding:8px 12px;font-size:12px}
+#commentForm{display:flex;gap:8px;margin-top:12px}
+#commentForm input{flex:1;min-width:0}
+#commentForm button{white-space:nowrap}
+.comment{background:var(--bg);border-radius:8px;padding:10px 12px;margin:8px 0;font:13px/1.5 Arial,sans-serif;overflow-wrap:anywhere}
+.comment small{display:block;color:var(--muted);margin-bottom:4px}
+
+
+
+.muted-note{font:12px/1.55 Arial,sans-serif;color:var(--muted);margin:0 0 12px}
+
+
+.helper-note{font:11px/1.5 Arial,sans-serif;color:var(--muted);margin:8px 0 0}
+
+
+body.dark 
+body.dark 
+
+footer{text-align:center;padding:25px;color:var(--muted);font:12px Arial,sans-serif}
+@media(max-width:720px){main{grid-template-columns:1fr;margin-top:20px}header{padding:36px 18px 28px}.list-head{align-items:flex-start;gap:12px;flex-direction:column}#search{max-width:none}}
+
+.offline-tools{margin:14px 0 4px;padding:14px;border:1px solid var(--line,rgba(128,128,128,.25));border-radius:16px;background:rgba(127,127,127,.06)}
+.offline-tools h3{margin:0 0 5px;font-size:16px;font-weight:650}
+.offline-tools .actions{margin:8px 0}
+.offline-tools button{font-size:13px}
+
+.auth-panel{position:fixed;inset:0;z-index:50;background:#211b17b8;display:grid;place-items:center;padding:18px}.auth-panel[hidden]{display:none}
+.auth-card{width:min(440px,100%);max-height:90vh;overflow:auto;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 20px 70px #0003}
+.auth-card h2{font-size:27px;font-weight:400;margin:12px 0 6px}.auth-close{float:right;padding:8px 12px;font-size:12px}
+.auth-message{font:13px/1.5 Arial,sans-serif;color:#a04436;min-height:18px;margin:10px 0}.auth-switch{font:13px Arial,sans-serif;color:var(--muted);margin:16px 0}
+.text-button{background:none;color:var(--accent);padding:0;text-decoration:underline}.auth-note{font:11px/1.5 Arial,sans-serif;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+.publish-option{display:flex;align-items:center;gap:8px;font-weight:400}.publish-option input{width:auto}
+.my-works{border-top:1px solid var(--line);margin-top:24px;padding-top:20px}.my-works h2{font-weight:400}
+.my-work-item{border:1px solid var(--line);border-radius:10px;padding:12px;margin:9px 0}.my-work-item strong{display:block;font-size:16px;font-weight:400}.my-work-item small{font:11px Arial,sans-serif;color:var(--muted)}
+body.reader-mode #writePanel{display:none}body.reader-mode main,body.writer-mode main{grid-template-columns:minmax(0,1fr)}
+body.writer-mode main>section:first-child{display:none}body.writer-mode #writePanel{display:block}
+@media(max-width:720px){body.writer-mode main{grid-template-columns:1fr}}
+
+.rating-box{border:1px solid var(--line);border-radius:12px;padding:16px;margin:18px 0;background:#faf6f0}
+.rating-box h3{margin-top:0}.rating-summary{font:13px/1.6 Arial,sans-serif;color:var(--muted);margin:8px 0 12px}
+.rating-box select{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;background:#fffefa;color:var(--ink)}
+.rating-reviews{margin-top:12px;display:grid;gap:8px}.rating-review{border-top:1px solid var(--line);padding-top:8px;font:12px/1.5 Arial,sans-serif;color:var(--ink)}
+.rating-review strong{color:var(--accent)}.rating-stars{color:#bd8740;letter-spacing:2px}
+.story-rating{font:12px Arial,sans-serif;color:#936b32;margin-top:6px}
+.mature-label{display:inline-block;background:#f4e3e0;color:#873f39;border-radius:5px;padding:4px 7px;font:700 10px Arial,sans-serif;letter-spacing:.5px}
+
+.chapter-counter{font:12px Arial,sans-serif;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.chapter-heading{font-size:23px;font-weight:400;line-height:1.35;margin:0 0 20px;color:var(--accent)}
+.chapter-body{line-height:1.9}
+.chapter-navigation{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px;margin-top:28px}
+.chapter-navigation button:disabled{opacity:.4;cursor:not-allowed}
+
+.internet-shelf{margin-top:30px;padding:22px;background:linear-gradient(135deg,#fffaf4,#f6eee5);border:1px solid var(--line);border-radius:16px}
+.internet-shelf-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:16px}
+.internet-shelf h2{font-size:25px;font-weight:500;margin:0 0 6px}
+.eyebrow{font-size:10px;letter-spacing:2px;font-weight:700;color:#9a704b;margin:0 0 7px}
+.shelf-count{white-space:nowrap;background:#efe1d2;color:#795638;padding:7px 10px;border-radius:20px;font-size:11px}
+.adult-notice{display:flex;gap:10px;align-items:flex-start;background:#fff0e9;border:1px solid #efd1c4;color:#78483b;padding:12px 14px;border-radius:10px;font-size:12px;line-height:1.55;margin-bottom:15px}
+.adult-notice strong{white-space:nowrap}
+.internet-story-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.internet-story{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;min-width:0}
+.internet-story-top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.internet-tag{font-size:10px;font-weight:700;color:#875c3c;background:#f5e9dc;padding:5px 8px;border-radius:20px}
+.internet-status{font-size:10px;color:#39724d}
+.internet-status.ongoing{color:#9a6b25}
+.internet-story h3{font-size:18px;line-height:1.3;font-weight:500;margin:12px 0 4px}
+.internet-by{font-size:11px;color:var(--muted);margin:0 0 9px}
+.internet-story p:not(.internet-by){font-size:13px;line-height:1.6;color:var(--ink);margin:0 0 14px}
+.internet-link{display:inline-flex;align-self:flex-start;margin-top:auto;color:#805b3c;font-weight:700;font-size:12px;text-decoration:none;border-bottom:1px solid #c7a98d;padding-bottom:3px}
+.internet-link:hover{color:#4f3524}
+.internet-credit{font-size:10px;line-height:1.5;color:var(--muted);margin:14px 0 0}
+@media(max-width:650px){.internet-story-grid{grid-template-columns:1fr}.internet-shelf{padding:16px}.internet-shelf-head{flex-direction:column}.adult-notice{flex-direction:column;gap:4px}}
+
+
+
+/* Scribd-inspired redesign: clean catalogue, strong typography, book-like cards */
+:root{--bg:#f4f5f7;--paper:#ffffff;--ink:#24262b;--muted:#737780;--accent:#e5322b;--line:#e2e4e8}
+body{font-family:Inter,Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:16px max(22px,calc((100% - 1240px)/2)) 20px;text-align:left;background:#25272b;color:#fff;animation:none}
+header .topbar{max-width:1240px;margin:0 auto 14px;justify-content:flex-end}
+.account-btn{background:#36393f;color:#fff;border-color:#50535a}
+.avatar{background:var(--accent)}
+header small{color:#ff7771;letter-spacing:2px}
+header h1{font-family:Arial,sans-serif;font-weight:800;font-size:clamp(30px,4vw,44px);letter-spacing:-1.5px;margin:7px 0 5px;color:#fff}
+header>p{color:#d2d4d8;font-size:14px}
+nav.main-nav{max-width:none;margin:0;padding:0 max(22px,calc((100% - 1240px)/2));background:#fff;border-bottom:1px solid var(--line);gap:4px}
+.nav-btn{border:0;border-radius:0;background:transparent;color:#4d5158;padding:15px 18px;font-size:14px}
+.nav-btn.active{background:transparent;color:var(--accent);box-shadow:inset 0 -3px var(--accent)}
+main{max-width:1240px;margin:28px auto;padding:0 22px;gap:26px;grid-template-columns:minmax(0,1fr) 340px}
+.panel,.story{background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 2px 8px #20242b08}
+.panel{padding:20px}
+.list-head{align-items:center;gap:14px}
+.list-head h2,.panel h2{font-family:Arial,sans-serif;font-size:23px;font-weight:750;letter-spacing:-.5px}
+#search{max-width:340px;border-radius:24px;background:#f7f8fa;padding:11px 16px}
+input,textarea,select{font-family:Arial,sans-serif;border-color:#d9dce1;border-radius:7px;background:#fff}
+button{background:var(--accent);border-radius:6px;font-family:Arial,sans-serif}
+button.secondary{background:#f0f1f3;color:#444850}
+button:hover{box-shadow:0 4px 12px #20242b18}
+.spotlight{background:linear-gradient(120deg,#292b30,#42454d);border:0;border-radius:10px;color:#fff;padding:22px}
+.spotlight small{color:#ff9994}
+.spotlight h3{font:700 23px/1.25 Arial,sans-serif;color:#fff}
+.spotlight p{color:#d4d6db}
+.stats{gap:10px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:8px}
+.stat strong{font:750 22px Arial,sans-serif;color:var(--accent)}
+#stories{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.story{display:grid;grid-template-columns:86px minmax(0,1fr);column-gap:15px;padding:15px;min-width:0}
+.story:before{content:'BUKU';grid-column:1;grid-row:1 / span 5;display:flex;align-items:center;justify-content:center;min-height:150px;border-radius:4px 8px 8px 4px;background:linear-gradient(145deg,#343944,#6a7180);color:#fff;font:800 13px Arial,sans-serif;letter-spacing:2px;box-shadow:inset 5px 0 #ffffff20,3px 4px 8px #20242b20}
+.story:nth-child(4n+2):before{background:linear-gradient(145deg,#8e3939,#d46b62)}
+.story:nth-child(4n+3):before{background:linear-gradient(145deg,#315d58,#6a9a8c)}
+.story:nth-child(4n+4):before{background:linear-gradient(145deg,#554078,#9074ad)}
+.story>*{grid-column:2;min-width:0}
+.story h3{font:700 17px/1.3 Arial,sans-serif;margin:3px 0 7px;color:#24262b}
+.story .meta{font-size:10px;line-height:1.5;margin-bottom:8px}
+.story .excerpt{font:12px/1.55 Arial,sans-serif;color:#555a63}
+.story .genre{background:#fcebea;color:#b72d28}
+.story .story-rating{font-size:10px;margin:0 0 4px}
+.story-actions{gap:5px;flex-wrap:wrap}
+.story-actions button{font-size:10px;padding:7px 8px}
+.story-actions button:nth-child(n+3){display:inline-flex}
+.toolbar{margin:14px 0 18px}
+.toolbar select{border-radius:6px;padding:10px;background:#fff}
+.internet-shelf{background:transparent;border:0;padding:24px 0;margin-top:22px}
+.internet-shelf h2{font:750 22px Arial,sans-serif;color:var(--ink)}
+.internet-story-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.internet-story{border:1px solid var(--line);border-radius:9px;box-shadow:0 2px 8px #20242b08}
+.internet-story h3{font:700 16px/1.35 Arial,sans-serif}
+.internet-tag{background:#fcebea;color:#b72d28}
+.internet-link{color:var(--accent);border-color:#f0aaa7}
+
+
+.upload-box{background:#fafafa;border-color:#d8dbe0}
+.reader-overlay{background:#16181dcc}
+.reader{border-radius:10px}
+.reader h2{font:750 28px Arial,sans-serif}
+.reader-content{font-family:Georgia,serif}
+.rating-box{background:#fafafa}
+footer{background:#25272b;color:#c5c7cc;margin-top:36px}
+body.dark{--bg:#181a1e;--paper:#24272d;--ink:#f2f3f5;--muted:#aeb3bd;--accent:#ff625c;--line:#3a3e46}
+body.dark header{background:#111317}
+body.dark nav.main-nav{background:#22252a}
+body.dark .nav-btn{color:#d7d9de}
+body.dark .nav-btn.active{color:#ff7771}
+body.dark .story h3{color:#f2f3f5}
+body.dark .story .excerpt{color:#c4c8d0}
+body.dark .story:before{filter:brightness(.8)}
+body.dark .internet-story,body.dark .stat,body.dark .rating-box{background:#24272d}
+body.dark .internet-shelf{background:transparent}
+body.dark 
+@media(max-width:900px){main{grid-template-columns:1fr}#writePanel{order:2}}
+@media(max-width:650px){#stories{grid-template-columns:1fr}.story{grid-template-columns:74px minmax(0,1fr)}.story:before{min-height:135px}.internet-story-grid{grid-template-columns:1fr}header{padding:15px 18px 20px}.list-head{flex-direction:column;align-items:stretch}#search{max-width:none}.nav-btn{padding:13px 12px}}
+
+
+/* ===== SCRIBD UMUM / VISUAL REFRESH ===== */
+:root{--bg:#f5f6fa;--paper:#fff;--ink:#202432;--muted:#777e8e;--accent:#ed514b;--line:#e7e9ef;--navy:#171b2b;--soft:#fff0ed}
+body{font-family:Inter,"Segoe UI",Arial,sans-serif;background:radial-gradient(ellipse at 8% 12%,#fff 0,transparent 34%),var(--bg);letter-spacing:-.01em}
+header{min-height:310px;overflow:hidden;isolation:isolate;position:relative;padding:20px max(24px,calc((100% - 1320px)/2)) 48px;background:linear-gradient(115deg,#171b2b 0%,#252d46 58%,#34324c 100%);color:#fff}
+header:before,header:after{content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none}
+header:before{width:430px;height:430px;right:7%;top:-270px;border:1px solid #ffffff20;box-shadow:0 0 0 34px #ffffff08,0 0 0 75px #ffffff06}
+header:after{width:280px;height:280px;right:26%;bottom:-245px;background:radial-gradient(circle,#ed514b30,transparent 70%)}
+header .topbar{max-width:1320px;margin:0 auto 38px;justify-content:space-between;align-items:center;z-index:4}
+.brand-logo{display:inline-flex;align-items:center;gap:11px;color:#fff;text-decoration:none;font:850 18px/1 Arial,sans-serif;letter-spacing:1.1px;transition:transform .25s ease}
+.brand-logo:hover{transform:translateY(-2px)}.brand-logo b{color:#ff7770}
+.brand-symbol{width:34px;height:34px;border-radius:11px;background:linear-gradient(145deg,#ff7770,#e23f49);display:flex;align-items:center;justify-content:center;gap:2px;box-shadow:0 7px 22px #ed514b55;transform:rotate(-5deg)}
+.brand-symbol i{display:block;width:4px;height:17px;border-radius:4px;background:white;transform:skewY(-13deg)}.brand-symbol i:nth-child(2){height:21px}.brand-symbol i:nth-child(3){height:14px}
+.account-btn{background:#ffffff12;color:#fff;border:1px solid #ffffff28;backdrop-filter:blur(12px);padding:7px 13px 7px 7px}.account-btn:hover{background:#ffffff20}.account-menu{background:#fff;color:#202432;box-shadow:0 18px 50px #080b1680}
+.avatar{background:#ed514b}
+.hero-copy{position:relative;z-index:2;max-width:690px;margin-left:max(0px,calc((100% - 1320px)/2));animation:heroRise .75s cubic-bezier(.2,.8,.2,1) both}
+.hero-copy>small{display:inline-flex;align-items:center;gap:9px;color:#ffaaa4;font:800 10px Arial,sans-serif;letter-spacing:2px}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#ff7770;box-shadow:0 0 0 5px #ff77701c;animation:dotPulse 2s infinite}
+.hero-copy h1{font:850 clamp(35px,5vw,58px)/1.08 Arial,sans-serif;letter-spacing:-2.5px;margin:16px 0 12px;color:#fff}
+.hero-copy h1 em{font-style:normal;color:#ff827b}
+.hero-copy p{max-width:510px;color:#c6cad6;font:15px/1.7 Arial,sans-serif;margin:0}
+.hero-pills{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}.hero-pills span{border:1px solid #ffffff26;background:#ffffff0c;color:#e8eaf0;border-radius:30px;padding:8px 12px;font:11px Arial,sans-serif;backdrop-filter:blur(8px)}
+.hero-art{position:absolute;width:330px;height:260px;right:max(7%,calc((100% - 1320px)/2 + 70px));top:68px;z-index:1;animation:heroFloat 6s ease-in-out infinite}
+.hero-orbit{position:absolute;border:1px solid #ffffff20;border-radius:50%;transform:rotate(-22deg)}.orbit-one{width:290px;height:175px;top:34px;left:20px}.orbit-two{width:235px;height:220px;top:12px;left:48px;transform:rotate(38deg)}
+.hero-book{position:absolute;width:132px;height:184px;border-radius:7px 13px 13px 7px;box-shadow:12px 18px 35px #080b1660;display:flex;flex-direction:column;justify-content:space-between;padding:17px;color:#fff;font-family:Arial,sans-serif}
+.book-back{top:44px;left:67px;transform:rotate(-13deg);background:linear-gradient(145deg,#e7a16e,#b55b57);font:900 65px Georgia,serif;align-items:center;justify-content:center;color:#ffffffb8}
+.book-front{top:24px;left:145px;transform:rotate(9deg);background:linear-gradient(150deg,#647d91,#293c5c 72%,#1d2942);border-left:5px solid #ffffff35}
+.book-front span{font-size:17px;font-weight:900;line-height:1.15;letter-spacing:1px}.book-front small{font-size:8px;letter-spacing:1.7px;color:#c8d7e8}
+.sparkle{position:absolute;color:#ffaaa4;animation:sparkle 3s ease-in-out infinite}.sparkle-one{top:20px;right:27px;font-size:25px}.sparkle-two{bottom:27px;left:25px;font-size:30px;animation-delay:1s}
+nav.main-nav{position:sticky;top:0;z-index:15;max-width:none;padding:0 max(22px,calc((100% - 1320px)/2));background:#ffffffed;backdrop-filter:blur(16px);box-shadow:0 5px 24px #171b2b0b;border-bottom:1px solid #e9eaf0}
+.nav-btn{font-weight:700;letter-spacing:.01em;padding:17px 19px;transition:color .2s,background .2s}.nav-btn:hover{background:#fff4f2;box-shadow:none;transform:none}.nav-btn.active{color:#e54843;box-shadow:inset 0 -3px #ed514b}
+main{max-width:1320px;margin:34px auto 50px;gap:28px;grid-template-columns:minmax(0,1fr) 365px}
+.list-head h2,.panel h2{font-family:Arial,sans-serif;font-weight:800;letter-spacing:-.7px}.list-head h2{font-size:27px}
+#search{border:1px solid #e2e5ec;background:#fff;box-shadow:0 5px 18px #1e26360a}#search:focus{border-color:#ed7770;box-shadow:0 0 0 4px #ed514b17}
+.spotlight{position:relative;overflow:hidden;border-radius:18px;padding:25px 26px;background:linear-gradient(112deg,#222a40,#3c405e 72%,#55425a);box-shadow:0 14px 35px #23294320;animation:heroRise .6s both}
+.spotlight:after{content:"✦";position:absolute;right:27px;top:12px;font-size:105px;line-height:1;color:#ffffff0c;transform:rotate(12deg)}
+.spotlight small{color:#ffaaa4;font-weight:800}.spotlight h3{font-size:25px;letter-spacing:-.5px}.spotlight p{max-width:540px}.spotlight button{background:#f15a54;box-shadow:0 7px 18px #ed514b38}
+.stats{gap:12px;margin:18px 0}.stat{position:relative;overflow:hidden;padding:14px 15px;border-radius:13px;box-shadow:0 5px 18px #1d263509;transition:transform .25s,box-shadow .25s}.stat:hover{transform:translateY(-4px);box-shadow:0 12px 24px #1d263514}.stat:after{content:"";position:absolute;width:42px;height:42px;border-radius:50%;background:#ed514b0b;right:-12px;top:-13px}.stat strong{color:#e74e48;font-weight:850}.stat span{font-size:10px;letter-spacing:.03em}
+.toolbar select{border:1px solid #e1e4eb;box-shadow:0 3px 12px #1d263507}
+#stories{gap:17px}.story{position:relative;overflow:hidden;border-radius:15px;padding:16px;grid-template-columns:96px minmax(0,1fr);column-gap:16px;box-shadow:0 5px 20px #202b3d0b;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s}
+.story:hover{transform:translateY(-7px);box-shadow:0 18px 34px #202b3d18;border-color:#f1c6c2}
+.story:before{min-height:164px;border-radius:5px 10px 10px 5px;box-shadow:inset 6px 0 #ffffff25,5px 7px 13px #20242b24;transition:transform .35s cubic-bezier(.2,.8,.2,1);font-size:12px}.story:hover:before{transform:perspective(500px) rotateY(-8deg) translateY(-2px)}
+.story:nth-child(4n+1):before{background:linear-gradient(150deg,#465f78,#23344e 72%,#18283e)}.story:nth-child(4n+2):before{background:linear-gradient(150deg,#e68a79,#9f4b55 75%,#673747)}.story:nth-child(4n+3):before{background:linear-gradient(150deg,#6e9d8c,#35665e 75%,#244a4a)}.story:nth-child(4n+4):before{background:linear-gradient(150deg,#9b83bd,#5b4b82 75%,#39345e)}
+.story h3{font-size:17px;line-height:1.38}.story .excerpt{font-size:12px;line-height:1.65}.story .meta{letter-spacing:.01em}.story .genre{font-weight:700;letter-spacing:.02em}.story-actions button{border-radius:7px}.story-actions button:first-child{background:#ed514b}.story-actions button.secondary{background:#f0f2f6;color:#485064}
+.panel{border-radius:17px;padding:22px;box-shadow:0 7px 26px #202b3d0a}.offline-tools{border-radius:12px;background:#f3f4f8}.upload-box{border-radius:12px;background:#fafbfc}
+.reader-overlay{backdrop-filter:blur(7px)}.reader{border-radius:20px;box-shadow:0 25px 80px #080b1670;padding:30px}.reader h2{letter-spacing:-.8px}.reader-progress{height:5px;border-radius:20px}.reader-progress>span{background:linear-gradient(90deg,#ed514b,#ff987e)}
+button{border-radius:8px;transition:transform .22s,box-shadow .22s,filter .22s}button:hover{transform:translateY(-2px);box-shadow:0 7px 18px #202b3d17}button:active{transform:scale(.97)}
+input,textarea,select{transition:border-color .2s,box-shadow .2s,background .2s}input:focus,textarea:focus,select:focus{border-color:#ed7770;box-shadow:0 0 0 4px #ed514b14}
+footer{padding:30px 20px;background:#171b2b;color:#aeb5c6;letter-spacing:.02em}
+body.dark{--bg:#141722;--paper:#202536;--ink:#f2f4fa;--muted:#aeb5c6;--accent:#ff7069;--line:#363d51;background:var(--bg)}body.dark header{background:linear-gradient(115deg,#101421,#1e2941 60%,#30283e)}body.dark nav.main-nav{background:#202536ed;border-color:#353b4e}body.dark .nav-btn{color:#d7dbea}body.dark .nav-btn.active{color:#ff827b}body.dark .stat,body.dark .panel,body.dark .story{background:#202536;border-color:#363d51}body.dark .story h3{color:#f2f4fa}body.dark .story .excerpt{color:#c6ccda}body.dark .offline-tools{background:#282e40;border-color:#3b4258}body.dark .upload-box{background:#282e40}body.dark .story-actions button.secondary,body.dark button.secondary{background:#343b50;color:#e1e5ef}body.dark input,body.dark textarea,body.dark select{background:#171c2a;color:#f2f4fa;border-color:#424a60}body.dark .account-menu{background:#202536;color:#f2f4fa;border-color:#363d51}body.dark .rating-box{background:#202536}
+@keyframes heroRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}@keyframes heroFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-10px) rotate(1deg)}}@keyframes dotPulse{0%,100%{box-shadow:0 0 0 4px #ff77701b}50%{box-shadow:0 0 0 8px #ff777008}}@keyframes sparkle{0%,100%{opacity:.45;transform:scale(.85) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(18deg)}}
+@media(max-width:900px){header{min-height:300px}.hero-art{right:0;opacity:.55;transform:scale(.8);transform-origin:right center}main{grid-template-columns:1fr}.hero-copy{max-width:620px}.panel#writePanel{order:2}}
+@media(max-width:650px){header{padding:16px 18px 35px;min-height:310px}.header .topbar,header .topbar{margin-bottom:34px}.brand-logo{font-size:15px}.brand-symbol{width:31px;height:31px}.hero-copy{max-width:100%}.hero-copy h1{font-size:39px;letter-spacing:-1.7px}.hero-copy p{max-width:95%;font-size:13px}.hero-pills{gap:6px}.hero-pills span{font-size:10px;padding:7px 9px}.hero-art{right:-90px;top:135px;opacity:.2;transform:scale(.75)}nav.main-nav{padding:0 10px;overflow-x:auto}.nav-btn{white-space:nowrap;padding:15px 13px;font-size:12px}main{margin:24px auto 36px;padding:0 15px;gap:20px}.list-head h2{font-size:24px}#stories{grid-template-columns:1fr}.story{grid-template-columns:82px minmax(0,1fr);column-gap:13px;padding:13px}.story:before{min-height:150px}.stats{gap:7px}.stat{padding:12px 7px}.stat strong{font-size:19px}.stat span{font-size:9px}.spotlight{padding:20px}.reader{padding:21px;border-radius:15px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* Writer experience upgrade */
+.writer-desk{margin:14px 0 8px;padding:15px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#fff8f6,#f7f8fc)}
+.writer-desk-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}.writer-desk-head>div{display:grid;gap:4px}.writer-desk-head strong{font:750 14px Arial,sans-serif;color:var(--ink)}.writer-desk-head>span{font:11px Arial,sans-serif;color:var(--muted)}
+.desk-kicker{font:800 9px Arial,sans-serif;letter-spacing:1.5px;color:var(--accent)}
+.goal-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.goal-row label{margin:0;font-size:11px}.goal-row input{width:82px;padding:7px 8px;font-size:12px}.goal-row strong{margin-left:auto;font:700 11px Arial,sans-serif;color:var(--accent)}
+.goal-track{height:7px;background:#e9eaf0;border-radius:20px;overflow:hidden;margin:10px 0 13px}.goal-track span{display:block;width:0;height:100%;border-radius:20px;background:linear-gradient(90deg,#ed514b,#ff9b82);transition:width .25s}
+.writer-shortcuts{display:flex;gap:6px;flex-wrap:wrap}.writer-shortcuts button{font-size:10px;padding:8px 9px}
+#content{min-height:310px;line-height:1.85;padding:17px;font:15px/1.9 Georgia,serif;background-image:linear-gradient(transparent 31px,#edf0f4 32px);background-size:100% 32px;background-attachment:local}
+#content:focus{background-color:#fff}
+body.dark .writer-desk{background:linear-gradient(145deg,#282d40,#242a39);border-color:#3c4359}body.dark .goal-track{background:#3b4256}body.dark #content{background-image:linear-gradient(transparent 31px,#343b4f 32px)}
+body.focus-writing header,body.focus-writing nav,body.focus-writing main>section:first-child,body.focus-writing footer{display:none!important}body.focus-writing main{max-width:920px;grid-template-columns:minmax(0,1fr);margin:22px auto}body.focus-writing #writePanel{box-shadow:0 18px 60px #1c24301a}body.focus-writing #content{min-height:62vh;font-size:17px;line-height:2}
+@media(max-width:650px){.writer-desk{padding:12px}.writer-shortcuts button{flex:1 1 calc(50% - 6px)}#content{min-height:260px}}
+
+
+/* Catalogue polish: clearer hierarchy, discovery chips and accessible states */
+.genre-discovery{margin:18px 0 17px;padding:18px 18px 16px;border:1px solid #e9eaf0;border-radius:16px;background:linear-gradient(125deg,#fff 0%,#fff8f6 58%,#f5f6fb 100%);box-shadow:0 6px 22px #202b3d08}
+.genre-discovery-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
+.genre-discovery-head h3{font:800 16px/1.3 Arial,sans-serif;letter-spacing:-.35px;margin:4px 0 0;color:#242a3b}
+.section-eyebrow{font:800 9px Arial,sans-serif;letter-spacing:1.7px;color:#e6534d}
+.discovery-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#fff0ed;color:#e6534d;font-size:18px}
+.genre-chips{display:flex;gap:8px;flex-wrap:wrap}
+.genre-chip{border:1px solid #e5e7ed;background:#fff;color:#4b5262;border-radius:30px;padding:9px 13px;font:700 11px Arial,sans-serif;box-shadow:none}
+.genre-chip:hover{background:#fff3f1;color:#d9433e;border-color:#f3c6c2;box-shadow:none;transform:translateY(-1px)}
+.genre-chip.active{background:#ed514b;color:#fff;border-color:#ed514b;box-shadow:0 5px 13px #ed514b30}
+.list-head{margin-bottom:18px}
+#stories .story{background:linear-gradient(150deg,#fff 0%,#fff 75%,#fcfcfe 100%)}
+.story:before{position:relative;isolation:isolate;letter-spacing:1.5px}
+.story:after{content:' ';grid-column:1;grid-row:1 / span 5;justify-self:start;align-self:start;width:5px;height:44px;margin:10px 0 0 0;border-radius:0 5px 5px 0;background:#ffffff80;z-index:1}
+.story .meta{display:flex;flex-wrap:wrap;gap:5px 8px;align-items:center}
+.story .excerpt{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.toolbar select{min-height:42px}
+#writePanel{position:relative;align-self:start;overflow:hidden}
+#writePanel:before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#ed514b,#ff9b82,#7c83bd)}
+#writePanel h2{padding-top:3px}
+.my-works{margin-top:22px}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #ed514b55;outline-offset:2px}
+body.dark .genre-discovery{background:linear-gradient(125deg,#202536,#29283a);border-color:#363d51}
+body.dark .genre-discovery-head h3{color:#f2f4fa}
+body.dark .genre-chip{background:#292f42;border-color:#414960;color:#e0e5f0}
+body.dark .genre-chip.active{background:#ed514b;border-color:#ed514b;color:#fff}
+body.dark .discovery-mark{background:#3b2c39;color:#ff827b}
+@media(max-width:650px){.genre-discovery{padding:15px 13px}.genre-discovery-head h3{font-size:14px}.genre-chips{gap:6px}.genre-chip{padding:8px 10px;font-size:10px}}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a class="brand-logo" href="#" aria-label="Scribd Umum beranda"><span class="brand-symbol"><i></i><i></i><i></i></span><span>SCRIBD <b>UMUM</b></span></a>
+    <button class="account-btn" id="accountToggle" type="button" aria-expanded="false" aria-controls="accountMenu">
+      <span class="avatar" id="avatarInitial">T</span><span id="accountButtonLabel">Akun</span><span aria-hidden="true">⌄</span>
+    </button>
+    <div class="account-menu" id="accountMenu" hidden>
+      <h3 id="accountMenuTitle">Menu Akun</h3>
+      <p id="accountMenuDescription">Atur nama profil yang tampil di ceritamu.</p>
+      <label for="profileName">Nama tampilan</label>
+      <input id="profileName" maxlength="60" placeholder="Masukkan nama kamu">
+      <label for="profileEmail">Email (opsional)</label>
+      <input id="profileEmail" type="email" maxlength="120" placeholder="nama@email.com">
+      <div class="account-actions">
+        <button type="button" id="saveProfile">Simpan profil</button>
+        <button type="button" class="secondary" id="closeAccount">Tutup</button>
+      </div>
+      <div id="writerAccountActions"></div>
+      <p id="profileStorageNote" style="margin:12px 0 0">Profil ini hanya tersimpan di browser ini, belum merupakan akun login online.</p>
+    </div>
+  </div>
+  <div class="hero-copy"><small><span class="live-dot"></span> RUANG BACA & KREASI DIGITAL</small>
+  <h1>Cerita hebat dimulai<br><em>dari satu halaman.</em></h1>
+  <p>Temukan bacaan baru, simpan favoritmu, dan ciptakan kisahmu sendiri.</p><div class="hero-pills"><span>✦ Baca & jelajahi</span><span>✎ Tulis ceritamu</span><span>♡ Simpan favorit</span></div></div>
+  <div class="hero-art" aria-hidden="true"><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><div class="hero-book book-back">S</div><div class="hero-book book-front"><span>RUANG<br>UNTUK<br>CERITA</span><small>SCRIBD UMUM</small></div><span class="sparkle sparkle-one">✦</span><span class="sparkle sparkle-two">✧</span></div>
+</header>
+<nav class="main-nav" aria-label="Menu utama">
+ <button class="nav-btn active" id="readerNav" type="button">⌕ Rak Pembaca</button>
+ <button class="nav-btn" id="writerNav" type="button">✎ Masuk Penulis</button>
+</nav>
+<section class="auth-panel" id="authPanel" hidden><div class="auth-card">
+ <button type="button" class="auth-close secondary" id="authClose">Tutup</button>
+ <h2 id="authTitle">Masuk sebagai penulis</h2><p class="muted-note" id="authDescription">Masuk untuk menulis dan mengelola karya.</p>
+ <div id="loginFields"><label for="loginEmail">Email / nama akun</label><input id="loginEmail" autocomplete="username" maxlength="120"><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" maxlength="100"></div>
+ <div id="registerFields" hidden><label for="registerName">Nama penulis</label><input id="registerName" maxlength="60"><label for="registerEmail">Email / nama akun</label><input id="registerEmail" autocomplete="username" maxlength="120"><label for="registerPassword">Buat password (minimal 8 karakter)</label><input id="registerPassword" type="password" autocomplete="new-password" minlength="8" maxlength="100"><label for="registerConfirm">Ulangi password</label><input id="registerConfirm" type="password" autocomplete="new-password" minlength="8" maxlength="100"></div>
+ <p id="authMessage" class="auth-message" role="status" aria-live="polite"></p><button type="button" id="authSubmit">Masuk</button>
+ <p class="auth-switch"><span id="authSwitchText">Belum punya akun penulis?</span> <button type="button" class="text-button" id="authSwitch">Daftar penulis</button></p>
+ <p class="auth-note">Akun hanya tersimpan di browser/perangkat ini. Ini bukan login online; akun tidak tersinkron antarperangkat dan bukan sistem keamanan untuk situs publik.</p>
+</div></section>
+<main>
+  <section>
+    <div class="list-head">
+      <h2>Rak Cerita</h2>
+      <input id="search" type="search" placeholder="Cari judul, penulis, isi..." aria-label="Cari cerita">
+    </div>
+    <div class="spotlight" id="spotlight">
+      <small>Rekomendasi acak</small>
+      <h3 id="spotlightTitle">Temukan cerita menarik</h3>
+      <p id="spotlightDesc">Tekan tombol untuk menemukan cerita dari rakmu.</p>
+      <button type="button" id="randomStoryBtn">Jelajahi cerita</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><strong id="totalCount">0</strong><span>Total cerita</span></div>
+      <div class="stat"><strong id="favoriteCount">0</strong><span>Favorit</span></div>
+      <div class="stat"><strong id="wordCount">0</strong><span>Total kata</span></div>
+    </div>
+    <section class="genre-discovery" aria-label="Jelajahi kategori cerita">
+      <div class="genre-discovery-head"><div><span class="section-eyebrow">TEMUKAN BACAAN</span><h3>Mulai dari suasana yang kamu suka</h3></div><span class="discovery-mark">✦</span></div>
+      <div class="genre-chips">
+        <button type="button" class="genre-chip active" data-genre="">✦ Semua</button>
+        <button type="button" class="genre-chip" data-genre="Romance">♡ Romance</button>
+        <button type="button" class="genre-chip" data-genre="Fantasi">✧ Fantasi</button>
+        <button type="button" class="genre-chip" data-genre="Misteri">⌕ Misteri</button>
+        <button type="button" class="genre-chip" data-genre="Horor">☾ Horor</button>
+        <button type="button" class="genre-chip" data-genre="Drama">▤ Drama</button>
+        <button type="button" class="genre-chip" data-genre="Puisi">❝ Puisi</button>
+      </div>
+    </section>
+    <div class="toolbar">
+      <select id="categoryFilter" aria-label="Filter kategori">
+        <option value="">Semua kategori</option><option>Umum</option><option>Romance</option><option>Horor</option><option>Fantasi</option><option>Komedi</option><option>Thriller</option><option>Petualangan</option><option>Drama</option><option>Misteri</option><option>Puisi</option>
+      </select>
+      <select id="sortOrder" aria-label="Urutkan cerita">
+        <option value="new">Terbaru</option><option value="old">Terlama</option><option value="title">Judul A-Z</option><option value="words">Paling panjang</option>
+      </select>
+      <select id="favoriteFilter" aria-label="Filter favorit">
+        <option value="all">Semua cerita</option><option value="favorites">Favorit saja</option><option value="saved">Disimpan</option>
+      </select>
+    </div>
+    <div id="stories"></div>
+
+
+
+  </section>
+  <aside class="panel" id="writePanel">
+    <h2 id="formTitle">Tulis cerita baru</h2>
+    <form id="storyForm">
+      <label for="title">Judul cerita</label>
+      <input id="title" maxlength="100" placeholder="Contoh: Senja di Stasiun" required>
+      <label for="author">Nama penulis (opsional)</label>
+      <input id="author" maxlength="60" placeholder="Nama atau nama pena">
+      <label for="genre">Kategori cerita</label>
+      <select id="genre">
+        <option value="Umum">Umum</option><option>Romance</option><option>Horor</option><option>Fantasi</option><option>Komedi</option><option>Thriller</option><option>Petualangan</option><option>Drama</option><option>Misteri</option><option>Puisi</option>
+      </select>
+      <label for="content">Isi cerita</label>
+      <textarea id="content" placeholder="Mulai tulis ceritamu di sini..." required></textarea>
+      <div class="writing-tools"><span id="liveWords">0 kata · 0 karakter</span><button type="button" class="secondary" id="promptBtn">✦ Ide menulis</button></div>
+      <section class="writer-desk" aria-label="Peralatan menulis">
+        <div class="writer-desk-head"><div><span class="desk-kicker">RUANG KREASI</span><strong>Ritme menulismu</strong></div><span id="readingEstimate">± 0 menit baca</span></div>
+        <div class="goal-row"><label for="wordGoal">Target kata</label><input id="wordGoal" type="number" min="100" max="20000" step="100" value="500"><strong id="goalLabel">0 / 500 kata</strong></div>
+        <div class="goal-track"><span id="goalProgress"></span></div>
+        <div class="writer-shortcuts"><button type="button" class="secondary" id="insertChapter">＋ Judul bab</button><button type="button" class="secondary" id="insertScene">✧ Pemisah adegan</button><button type="button" class="secondary" id="insertQuote">“ ” Dialog</button><button type="button" class="secondary" id="focusModeBtn">⛶ Mode fokus</button></div>
+      </section>
+      <p class="helper-note" id="draftStatus" aria-live="polite">Draf otomatis tersimpan di browser ini.</p>
+      <p class="prompt-text" id="writingPrompt" hidden></p>
+      <label class="publish-option"><input id="publishStory" type="checkbox" checked> Tampilkan cerita ini di Rak Pembaca</label>
+      <div class="actions">
+        <button type="submit" id="saveBtn">Simpan cerita</button>
+        <button type="button" class="secondary" id="cancelBtn" hidden>Batal</button>
+      </div>
+      <p class="helper-note" id="publishStatus" role="status" aria-live="polite">Isi judul dan cerita, lalu terbitkan ke Rak Pembaca.</p>
+    </form>
+    <div class="upload-box" id="uploadPanel">
+      <strong style="font-size:16px;font-weight:400">Upload file cerita</strong>
+      <p class="upload-help">Upload file .txt atau .md untuk menambah cerita. Setiap cerita juga punya tombol “Download file” agar bisa disimpan kembali sebagai .txt.</p>
+      <label for="storyFile">Pilih file cerita</label>
+      <input id="storyFile" type="file" accept=".txt,.md,text/plain,text/markdown">
+      <div class="actions"><button type="button" id="uploadFileBtn">Upload dan simpan</button></div>
+      <p class="upload-help" id="uploadStatus" aria-live="polite"></p>
+    </div>
+    <div class="upload-box">
+      <strong style="font-weight:400">Kelola perpustakaan</strong>
+      <p class="upload-help">Cadangkan cerita atau pulihkan koleksi dari file backup JSON.</p>
+      <div class="actions"><button type="button" id="exportBtn">Export backup</button></div>
+      <label for="backupFile">Import backup JSON</label>
+      <input type="file" id="backupFile" accept=".json,application/json">
+      <div class="actions"><button type="button" class="secondary" id="importBtn">Pulihkan backup</button></div>
+      <div class="actions"><button type="button" class="secondary" id="themeBtn">🌙 Mode gelap</button></div>
+    </div>
+    <p style="font:12px/1.6 Arial,sans-serif;color:var(--muted);margin:17px 0 0">Cerita tersimpan di browser/perangkat ini. Belum dipublikasikan ke internet.</p>
+    <section class="my-works"><h2>Karya Saya</h2><p class="muted-note">Kelola karya dan atur apakah cerita bisa dibaca pengunjung.</p><div id="myStories"></div></section>
+  </aside>
+</main>
+<div class="reader-overlay" id="readerOverlay" hidden>
+  <article class="reader" id="reader">
+    <div class="actions" style="justify-content:flex-end;margin-top:0"><button class="secondary" id="closeReader">Tutup ✕</button></div>
+    <h2 id="readerTitle"></h2><div class="meta" id="readerMeta"></div>
+    <div class="reader-progress" aria-label="Progres membaca"><span id="readerProgressBar"></span></div>
+    <div class="reader-content" id="readerContent"></div>
+    <div class="reader-extra">
+      <div class="reader-tools"><button type="button" class="secondary" id="readerSmaller">A−</button><button type="button" class="secondary" id="readerLarger">A＋</button><button type="button" class="secondary" id="downloadStory">↓ Simpan .txt</button></div>
+      <section class="rating-box" aria-labelledby="ratingHeading">
+        <h3 id="ratingHeading">Nilai kualitas tulisan</h3>
+        <div id="ratingSummary" class="rating-summary"></div>
+        <form id="ratingForm">
+          <label for="ratingScore">Beri nilai (1–5 bintang)</label>
+          <select id="ratingScore"><option value="5">★★★★★ — Sangat bagus</option><option value="4">★★★★☆ — Bagus</option><option value="3">★★★☆☆ — Cukup</option><option value="2">★★☆☆☆ — Perlu dikembangkan</option><option value="1">★☆☆☆☆ — Belum memuaskan</option></select>
+          <label for="ratingReview">Ulasan penulisan (opsional)</label>
+          <input id="ratingReview" maxlength="300" placeholder="Contoh: alurnya rapi dan karakternya terasa hidup">
+          <button type="submit">Kirim penilaian</button>
+        </form>
+        <div id="ratingReviews" class="rating-reviews"></div>
+      </section>
+      <h3>Ruang komentar</h3><p class="upload-help">Komentar tersimpan di browser/perangkat ini.</p>
+      <div id="commentList"></div>
+      <form id="commentForm"><input id="commentInput" maxlength="400" placeholder="Tulis komentar..." required><button type="submit">Kirim</button></form>
+    </div>
+  </article>
+</div>
+<footer>Scribd Umum · Tempat menyimpan dan mengembangkan cerita.</footer>
+<script>
+const KEY='ruangCerita_v1';
+const PROFILE_KEY='ruangCerita_profile_v1';
+const WRITERS_KEY='scribdUmum_writers_v1',SESSION_KEY='scribdUmum_writer_session_v1';
+function readStoredJSON(storage,key,fallback){try{const raw=storage.getItem(key);return raw?JSON.parse(raw):fallback;}catch(err){console.warn('Data tersimpan tidak dapat dibaca:',key,err);return fallback;}}
+function writeStoredJSON(storage,key,value){try{storage.setItem(key,JSON.stringify(value));return true;}catch(err){console.warn('Gagal menyimpan data:',key,err);return false;}}
+let stories=readStoredJSON(localStorage,KEY,[]);if(!Array.isArray(stories))stories=[];stories=stories.filter(x=>x&&typeof x==='object'&&typeof x.title==='string'&&typeof x.content==='string').map(x=>({...x,id:typeof x.id==='string'&&/^[a-zA-Z0-9_-]+$/.test(x.id)?x.id:makeId(),title:x.title,content:x.content,author:typeof x.author==='string'?x.author:'Penulis anonim',genre:typeof x.genre==='string'?x.genre:'Umum',published:x.published!==false,ratings:Array.isArray(x.ratings)?x.ratings.filter(r=>r&&Number.isFinite(Number(r.score))&&Number(r.score)>=1&&Number(r.score)<=5):[],comments:Array.isArray(x.comments)?x.comments.filter(c=>c&&typeof c.text==='string'):[],chapters:Array.isArray(x.chapters)?x.chapters.filter(c=>c&&typeof c.title==='string'&&typeof c.content==='string'):[],likes:Number.isFinite(Number(x.likes))?Math.max(0,Number(x.likes)):0,readCount:Number.isFinite(Number(x.readCount))?Math.max(0,Number(x.readCount)):0}));
+let profile=readStoredJSON(localStorage,PROFILE_KEY,{name:'',email:''});if(!profile||typeof profile!=='object'||Array.isArray(profile))profile={name:'',email:''};profile.name=typeof profile.name==='string'?profile.name:'';profile.email=typeof profile.email==='string'?profile.email:'';
+let writers=readStoredJSON(localStorage,WRITERS_KEY,[]);if(!Array.isArray(writers))writers=[];writers=writers.filter(w=>w&&typeof w==='object'&&typeof w.id==='string'&&typeof w.email==='string'&&typeof w.name==='string'&&typeof w.passwordHash==='string');
+let writerSession=readStoredJSON(sessionStorage,SESSION_KEY,null);
+let currentWriter=writerSession?writers.find(w=>w.id===writerSession.id)||null:null;
+let authMode='login';
+
+let editingId=null;
+let activeReaderId=null;
+let readerFontSize=17;
+const $=id=>document.getElementById(id);
+const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function makeId(){return (globalThis.crypto&&typeof crypto.randomUUID==='function')?crypto.randomUUID():'story-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,11);}
+function persist(){if(!writeStoredJSON(localStorage,KEY,stories))throw new Error('Penyimpanan browser penuh atau tidak tersedia.');render();}
+const RATER_KEY='scribdUmum_rater_id';
+let raterId='';try{raterId=localStorage.getItem(RATER_KEY)||'';}catch(err){}
+if(!raterId){raterId=makeId();try{localStorage.setItem(RATER_KEY,raterId);}catch(err){console.warn('ID pembaca tidak dapat disimpan.',err);}}
+function ratingAverage(story){
+ const list=Array.isArray(story.ratings)?story.ratings:[];
+ const valid=list.map(r=>Number(r?.score)).filter(n=>Number.isFinite(n)&&n>=1&&n<=5);
+ return valid.length?valid.reduce((n,r)=>n+r,0)/valid.length:0;
+}
+function ratingDisplay(story){
+ const list=(Array.isArray(story.ratings)?story.ratings:[]).filter(r=>Number.isFinite(Number(r?.score))&&Number(r.score)>=1&&Number(r.score)<=5),avg=ratingAverage(story);
+ const stars=Math.max(0,Math.min(5,Math.round(avg)));
+ return list.length?`<span class="rating-stars">${'★'.repeat(stars)}${'☆'.repeat(5-stars)}</span> ${avg.toFixed(1)}/5 · ${list.length} penilaian`:'Belum ada penilaian';
+}
+function renderRating(){
+ const story=stories.find(x=>x.id===activeReaderId);if(!story)return;
+ const list=(Array.isArray(story.ratings)?story.ratings:[]).filter(r=>Number.isFinite(Number(r?.score))&&Number(r.score)>=1&&Number(r.score)<=5),avg=ratingAverage(story);
+ const stars=Math.max(0,Math.min(5,Math.round(avg)));
+ $('ratingSummary').innerHTML=list.length?`<span class="rating-stars">${'★'.repeat(stars)}${'☆'.repeat(5-stars)}</span> <strong>${avg.toFixed(1)} dari 5</strong> · ${list.length} penilaian`:'Belum ada penilaian. Jadilah pembaca pertama yang memberi nilai.';
+ const own=list.find(r=>r.raterId===raterId);
+ $('ratingScore').value=String(own?.score||5);
+ $('ratingReview').value=own?.review||'';
+ $('ratingReviews').innerHTML=list.filter(r=>typeof r.review==='string'&&r.review).slice(-5).reverse().map(r=>`<div class="rating-review"><strong>${'★'.repeat(Math.max(1,Math.min(5,Number(r.score)||1)))}${'☆'.repeat(5-Math.max(1,Math.min(5,Number(r.score)||1)))}</strong><br>${escapeHTML(r.review)}</div>`).join('');
+}
+$('ratingForm').addEventListener('submit',e=>{
+ e.preventDefault();const story=stories.find(x=>x.id===activeReaderId);if(!story)return;
+ story.ratings=story.ratings||[];
+ const score=Number($('ratingScore').value),review=$('ratingReview').value.trim();
+ const prior=story.ratings.find(r=>r.raterId===raterId);
+ if(prior){prior.score=score;prior.review=review;prior.updated=Date.now();}
+ else story.ratings.push({raterId,score,review,created:Date.now()});
+ persist();renderRating();
+});
+
+
+function renderProfile(){
+ const name=(profile.name||'').trim();
+ if(!currentWriter){$('accountButtonLabel').textContent=name||'Pembaca';$('avatarInitial').textContent=name?name.charAt(0).toUpperCase():'P';}
+ $('profileName').value=profile.name||'';
+ $('profileEmail').value=profile.email||'';
+}
+$('saveProfile').addEventListener('click',()=>{
+ const name=$('profileName').value.trim(),email=$('profileEmail').value.trim();
+ if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){alert('Format email belum benar.');$('profileEmail').focus();return;}
+ const previous=profile;profile={name,email};
+ if(!writeStoredJSON(localStorage,PROFILE_KEY,profile)){profile=previous;alert('Profil gagal disimpan. Periksa ruang penyimpanan browser.');return;}
+ renderProfile();renderWriterStatus();$('accountMenu').hidden=true;$('accountToggle').setAttribute('aria-expanded','false');
+});
+function resetForm(){editingId=null;$('storyForm').reset();updateLiveWords();$('formTitle').textContent='Tulis cerita baru';$('saveBtn').textContent='Terbitkan cerita';$('cancelBtn').hidden=true;}
+function render(){
+ const q=$('search').value.toLowerCase().trim();
+ const category=$('categoryFilter').value;
+ const favMode=$('favoriteFilter').value;
+ let filtered=[...stories].filter(s=>(s.published!==false)&&(s.title+' '+s.author+' '+s.content).toLowerCase().includes(q)
+   &&(!category||(s.genre||'Umum')===category)&&(favMode==='favorites'?s.favorite:favMode==='saved'?s.saved:true));
+ const sort=$('sortOrder').value;
+ filtered.sort((a,b)=>sort==='old'?(a.updated||a.created)-(b.updated||b.created):sort==='title'?a.title.localeCompare(b.title):sort==='words'?b.content.trim().split(/\s+/).length-a.content.trim().split(/\s+/).length:(b.updated||b.created)-(a.updated||a.created));
+ $('totalCount').textContent=stories.filter(s=>s.published!==false).length;
+ $('favoriteCount').textContent=stories.filter(s=>s.favorite).length;
+ const publicStories=stories.filter(s=>s&&s.published!==false);
+ const mostRead=[...publicStories].sort((a,b)=>(b.readCount||0)-(a.readCount||0))[0];
+ if(mostRead&&!spotlightStoryId){
+   spotlightStoryId=null;
+   $('spotlightTitle').textContent=mostRead.title;
+   $('spotlightDesc').textContent=(mostRead.genre||'Umum')+' · '+(mostRead.author||'Penulis anonim')+' · '+(mostRead.readCount||0)+' kali dibaca';
+   $('randomStoryBtn').textContent='Pilih cerita acak';
+ } else if(!mostRead){spotlightStoryId=null;$('spotlightTitle').textContent='Temukan cerita menarik';$('spotlightDesc').textContent='Tekan tombol untuk menemukan cerita dari rakmu.';$('randomStoryBtn').textContent='Jelajahi cerita';}
+ $('wordCount').textContent=stories.reduce((n,s)=>n+(s.content.trim()?s.content.trim().split(/\s+/).length:0),0).toLocaleString('id-ID');
+ if(!filtered.length){$('stories').innerHTML=`<div class="empty">${stories.length?'Tidak ada cerita yang cocok dengan pencarian atau filter.':'Belum ada cerita di sini.<br><br>Mulai dengan menulis cerita pertamamu.'}</div>`;return;}
+ $('stories').innerHTML=filtered.map(s=>`<article class="story">
+ <div class="story-top"><div><span class="genre">${escapeHTML(s.genre||'Umum')}</span> ${s.ageRating==='18+'?'<span class="mature-label">18+ · DEWASA</span>':''}<h3>${escapeHTML(s.title)}</h3><div class="story-rating">${ratingDisplay(s)}</div></div></div>
+ <div class="meta">${escapeHTML(s.author||'Penulis anonim')} · ${new Date(s.updated||s.created||Date.now()).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})} · ${(s.content.trim()?s.content.trim().split(/\s+/).length:0)} kata · ${s.readCount||0} dibaca</div>
+ <div class="excerpt">${escapeHTML(s.content.length>260?s.content.slice(0,260)+'…':s.content)}</div>
+ <div class="story-actions"><button onclick="readStory('${s.id}')">Baca cerita</button><button class="secondary" onclick="downloadStoryFile('${s.id}')">⬇ Download file</button><button class="secondary" onclick="toggleFavorite('${s.id}')">${s.favorite?'♥ Favorit':'♡ Favorit'}</button><button class="secondary" onclick="toggleSaved('${s.id}')">${s.saved?'▣ Disimpan':'＋ Simpan'}</button><button class="secondary" onclick="toggleLike('${s.id}')">👍 ${s.likes||0}</button></div>
+ </article>`).join('');
+}
+window.downloadStoryFile=id=>{
+ const item=stories.find(x=>x.id===id);if(!item)return;
+ const text=item.title+'\nPenulis: '+(item.author||'Penulis anonim')+'\nKategori: '+(item.genre||'Umum')+'\n\n'+item.content;
+ const blob=new Blob([text],{type:'text/plain;charset=utf-8'});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');
+ a.href=url;
+ a.download=(item.title||'cerita').replace(/[\\/:*?"<>|]/g,'-').trim()+'.txt';
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+window.readStory=id=>{activeReaderId=id;let s=stories.find(x=>x.id===id);if(!s)return;if(s.published===false&&(!currentWriter||s.ownerId!==currentWriter.id)){alert('Cerita ini bersifat privat dan hanya bisa dibaca oleh penulisnya.');return;}s.readCount=(s.readCount||0)+1;s.lastRead=Date.now();persist();s=stories.find(x=>x.id===id);$('readerTitle').textContent=s.title;$('readerMeta').textContent=(s.author||'Penulis anonim')+' · '+(s.genre||'Umum')+(s.ageRating==='18+'?' · 18+ (pembaca dewasa)':'');$('readerContent').textContent=s.content;readerFontSize=17;$('readerContent').style.fontSize=readerFontSize+'px';renderComments();renderRating();$('readerOverlay').hidden=false;};
+window.toggleFavorite=id=>{stories=stories.map(s=>s.id===id?{...s,favorite:!s.favorite}:s);persist();};
+window.toggleSaved=id=>{stories=stories.map(s=>s.id===id?{...s,saved:!s.saved}:s);persist();};
+window.toggleLike=id=>{stories=stories.map(s=>s.id===id?{...s,liked:!s.liked,likes:Math.max(0,(s.likes||0)+(s.liked?-1:1))}:s);persist();};
+window.editStory=id=>{const s=stories.find(x=>x.id===id&&currentWriter&&x.ownerId===currentWriter.id);if(!s)return;$('publishStory').checked=s.published!==false;editingId=id;$('title').value=s.title;$('author').value=s.author;$('genre').value=s.genre||'Umum';$('content').value=s.content;$('formTitle').textContent='Edit cerita';$('saveBtn').textContent=$('publishStory').checked?'Simpan & terbitkan':'Simpan sebagai privat';$('cancelBtn').hidden=false;window.scrollTo({top:0,behavior:'smooth'});};
+window.deleteStory=id=>{const target=stories.find(s=>s.id===id);if(!currentWriter||!target||target.ownerId!==currentWriter.id){alert('Kamu hanya bisa menghapus karya milik akunmu.');return;}if(confirm('Hapus cerita ini?')){stories=stories.filter(s=>s.id!==id);if(editingId===id)resetForm();persist();renderMyStories();}};
+function renderComments(){
+ const s=stories.find(x=>x.id===activeReaderId);if(!s)return;
+ const comments=s.comments||[];
+ $('commentList').innerHTML=comments.length?comments.map(c=>`<div class="comment"><small>${escapeHTML(c.author||'Pembaca')} · ${new Date(c.created).toLocaleString('id-ID')}</small>${escapeHTML(c.text)}</div>`).join(''):'<p class="upload-help">Belum ada komentar. Jadilah yang pertama!</p>';
+}
+$('commentForm').addEventListener('submit',e=>{
+ e.preventDefault();const s=stories.find(x=>x.id===activeReaderId);const text=$('commentInput').value.trim();if(!s||!text)return;
+ s.comments=s.comments||[];s.comments.push({author:profile.name||'Pembaca',text,created:Date.now()});
+ try{persist();$('commentInput').value='';renderComments();}catch(err){s.comments.pop();alert('Komentar gagal disimpan. Periksa ruang penyimpanan browser.');}
+});
+$('readerSmaller').addEventListener('click',()=>{readerFontSize=Math.max(13,readerFontSize-1);$('readerContent').style.fontSize=readerFontSize+'px';});
+$('readerLarger').addEventListener('click',()=>{readerFontSize=Math.min(26,readerFontSize+1);$('readerContent').style.fontSize=readerFontSize+'px';});
+$('downloadStory').addEventListener('click',()=>{
+ const s=stories.find(x=>x.id===activeReaderId);if(!s)return;
+ const blob=new Blob([s.title+'\n'+(s.author||'Penulis anonim')+'\n\n'+s.content],{type:'text/plain;charset=utf-8'});
+ const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=(s.title||'cerita').replace(/[^a-z0-9-_ ]/gi,'').trim()+'.txt';a.click();URL.revokeObjectURL(url);
+});
+const prompts=['Tulislah tentang seseorang yang menerima surat dari masa depan.','Bagaimana jika hujan bisa mengembalikan satu kenangan?','Dua orang asing bertemu setiap malam di halte yang sama.','Buat cerita dari sudut pandang benda yang sering kamu gunakan.','Seseorang menemukan pintu baru di rumah yang sudah ditinggalinya bertahun-tahun.','Ceritakan hari ketika semua orang lupa namamu.'];
+$('promptBtn').addEventListener('click',()=>{const p=prompts[Math.floor(Math.random()*prompts.length)];$('writingPrompt').textContent='Ide cerita: '+p;$('writingPrompt').hidden=false;});
+function updateLiveWords(){
+ const t=$('content').value;const n=t.trim()?t.trim().split(/\s+/).length:0;
+ $('liveWords').textContent=n.toLocaleString('id-ID')+' kata · '+t.length.toLocaleString('id-ID')+' karakter';
+ const goal=Math.max(100,Math.min(20000,Number($('wordGoal')?.value)||500));
+ if($('goalLabel'))$('goalLabel').textContent=n.toLocaleString('id-ID')+' / '+goal.toLocaleString('id-ID')+' kata';
+ if($('goalProgress'))$('goalProgress').style.width=Math.min(100,n/goal*100)+'%';
+ if($('readingEstimate'))$('readingEstimate').textContent='± '+Math.max(0,Math.ceil(n/200))+' menit baca';
+}
+
+$('content').addEventListener('input',updateLiveWords);
+$('wordGoal').addEventListener('input',updateLiveWords);
+function insertAtCursor(text){const el=$('content'),start=el.selectionStart??el.value.length,end=el.selectionEnd??el.value.length;el.setRangeText(text,start,end,'end');el.focus();el.dispatchEvent(new Event('input',{bubbles:true}));}
+$('insertChapter').addEventListener('click',()=>insertAtCursor((($('content').value&&!$('content').value.endsWith('\n'))?'\n\n':'')+'BAB '+(parseChapterText($('content').value).length+1)+' — Judul Bab\n\n'));
+$('insertScene').addEventListener('click',()=>insertAtCursor('\n\n* * *\n\n'));
+$('insertQuote').addEventListener('click',()=>insertAtCursor('“ ”'));
+$('focusModeBtn').addEventListener('click',()=>{const on=!document.body.classList.contains('focus-writing');document.body.classList.toggle('focus-writing',on);$('focusModeBtn').textContent=on?'↙ Keluar mode fokus':'⛶ Mode fokus';if(on)$('content').focus();});
+
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('readerOverlay').hidden=true;$('accountMenu').hidden=true;}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();$('storyForm').requestSubmit();}});
+function parseChapterText(text){
+ const lines=String(text||'').split(/\r?\n/);const out=[];let current=null;
+ for(const line of lines){const match=line.match(/^\s*(?:#{1,3}\s*)?(?:Bab|Chapter)\s+(\d+)\s*(?:[—–:-]\s*)?(.*)$/i);
+  if(match){if(current&&current.content.trim())out.push(current);current={title:('Bab '+match[1]+(match[2]?' — '+match[2].trim():'')),content:''};}
+  else if(current)current.content+=line+'\n';
+ }
+ if(current&&current.content.trim())out.push({...current,content:current.content.trim()});return out;
+}
+$('storyForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const status=$('publishStatus');
+ if(!currentWriter){status.textContent='Masuk atau daftar sebagai penulis terlebih dahulu.';openAuth('login');return;}
+ const title=$('title').value.trim(),content=$('content').value.trim();
+ if(!title||!content){status.textContent='Judul dan isi cerita wajib diisi sebelum diterbitkan.';return;}
+ const old=stories.find(s=>s.id===editingId&&s.ownerId===currentWriter.id);
+ if(editingId&&!old){status.textContent='Cerita tidak ditemukan pada akun penulis ini. Muat ulang lalu coba lagi.';return;}
+ const isPublished=$('publishStory').checked;
+ const parsedChapters=parseChapterText(content);
+ const item={...(old||{}),id:editingId||makeId(),ownerId:currentWriter.id,title,author:$('author').value.trim()||currentWriter.name,genre:$('genre').value,content,chapters:parsedChapters.length?parsedChapters:(old?.content===content&&Array.isArray(old?.chapters)?old.chapters:[]),published:isPublished,favorite:!!old?.favorite,saved:!!old?.saved,liked:!!old?.liked,likes:Math.max(0,Number(old?.likes)||0),readCount:Math.max(0,Number(old?.readCount)||0),ratings:Array.isArray(old?.ratings)?old.ratings:[],comments:Array.isArray(old?.comments)?old.comments:[],created:old?.created||Date.now(),updated:Date.now()};
+ try{
+  if(old)stories=stories.map(s=>s.id===editingId?item:s);else stories.push(item);
+  persist();
+  renderMyStories();
+  try{localStorage.removeItem(draftKey());}catch(storageError){}
+  resetForm();
+  $('publishStatus').textContent=isPublished?'Berhasil diterbitkan! Ceritamu sekarang tampil di Rak Pembaca pada browser/perangkat ini.':'Cerita berhasil disimpan sebagai privat. Kamu bisa menerbitkannya dari bagian Karya Saya.';
+ }catch(err){
+  if(old)stories=stories.map(s=>s.id===old.id?old:s);else stories=stories.filter(s=>s.id!==item.id);
+  status.textContent='Cerita gagal disimpan. Periksa ruang penyimpanan browser, lalu coba lagi.';
+  console.error('Gagal menyimpan cerita:',err);
+ }
+});
+$('publishStory').addEventListener('change',()=>{$('saveBtn').textContent=$('publishStory').checked?'Terbitkan cerita':'Simpan sebagai privat';});
+$('cancelBtn').addEventListener('click',resetForm);$('search').addEventListener('input',render);
+['categoryFilter','sortOrder','favoriteFilter'].forEach(id=>$(id).addEventListener('change',render));
+document.querySelectorAll('.genre-chip').forEach(chip=>chip.addEventListener('click',()=>{
+ const value=chip.dataset.genre||'';$('categoryFilter').value=value;
+ document.querySelectorAll('.genre-chip').forEach(x=>x.classList.toggle('active',x===chip));render();
+}));
+$('categoryFilter').addEventListener('change',()=>document.querySelectorAll('.genre-chip').forEach(x=>x.classList.toggle('active',(x.dataset.genre||'')===$('categoryFilter').value)));
+$('closeReader').addEventListener('click',()=>$('readerOverlay').hidden=true);
+$('readerOverlay').addEventListener('click',e=>{if(e.target===$('readerOverlay'))$('readerOverlay').hidden=true;});
+$('reader').addEventListener('scroll',()=>{const el=$('reader');const max=el.scrollHeight-el.clientHeight;const pct=max>0?(el.scrollTop/max)*100:100;$('readerProgressBar').style.width=pct+'%';});
+let spotlightStoryId=null;
+$('randomStoryBtn').addEventListener('click',()=>{
+ const publicStories=stories.filter(s=>s&&s.published!==false);
+ if(!publicStories.length){alert('Belum ada cerita publik. Terbitkan cerita terlebih dahulu.');return;}
+ const choices=publicStories.filter(s=>s.id!==spotlightStoryId);
+ const pool=choices.length?choices:publicStories;
+ const item=pool[Math.floor(Math.random()*pool.length)];
+ spotlightStoryId=item.id;
+ $('spotlightTitle').textContent=item.title;
+ $('spotlightDesc').textContent=(item.genre||'Umum')+' · '+(item.author||'Penulis anonim')+' · '+(item.content.slice(0,100))+(item.content.length>100?'…':'');
+ $('randomStoryBtn').textContent='Pilih cerita lain';
+});
+$('exportBtn').addEventListener('click',()=>{
+ const blob=new Blob([JSON.stringify({version:1,exportedAt:new Date().toISOString(),stories,profile},null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='ruang-cerita-backup.json';a.click();URL.revokeObjectURL(url);
+});
+$('importBtn').addEventListener('click',async()=>{
+ const file=$('backupFile').files[0];if(!file){alert('Pilih file backup JSON terlebih dahulu.');return;}
+ try{
+  const data=JSON.parse(await file.text());const incoming=Array.isArray(data)?data:data?.stories;
+  if(!Array.isArray(incoming)||incoming.length>5000||!incoming.every(x=>x&&typeof x==='object'&&!Array.isArray(x)&&typeof x.title==='string'&&typeof x.content==='string'&&x.title.length<=300&&x.content.length<=2000000))throw new Error('Format tidak cocok');
+  if(!confirm('Import akan menggabungkan '+incoming.length+' cerita dari backup dengan koleksi saat ini. Lanjutkan?'))return;
+  const ids=new Set(stories.map(x=>x.id));const normalized=incoming.map(x=>{
+   const item={...x,id:typeof x.id==='string'&&/^[a-zA-Z0-9_-]{1,100}$/.test(x.id)?x.id:makeId(),ownerId:typeof x.ownerId==='string'?x.ownerId:(currentWriter?.id||''),title:x.title.trim(),content:x.content,author:typeof x.author==='string'?x.author.slice(0,100):'Penulis anonim',genre:typeof x.genre==='string'?x.genre.slice(0,60):'Umum',published:x.published!==false,favorite:!!x.favorite,saved:!!x.saved,liked:!!x.liked,likes:Number.isFinite(Number(x.likes))?Math.max(0,Number(x.likes)):0,readCount:Number.isFinite(Number(x.readCount))?Math.max(0,Number(x.readCount)):0,ratings:Array.isArray(x.ratings)?x.ratings.filter(r=>r&&Number.isFinite(Number(r.score))&&Number(r.score)>=1&&Number(r.score)<=5).slice(0,10000).map(r=>({...r,score:Number(r.score),review:typeof r.review==='string'?r.review.slice(0,1000):''})):[],comments:Array.isArray(x.comments)?x.comments.filter(c=>c&&typeof c.text==='string').slice(0,10000).map(c=>({...c,text:c.text.slice(0,400),author:typeof c.author==='string'?c.author.slice(0,100):'Pembaca'})):[],chapters:Array.isArray(x.chapters)?x.chapters.filter(c=>c&&typeof c.title==='string'&&typeof c.content==='string').slice(0,300).map(c=>({title:c.title.slice(0,200),content:c.content.slice(0,200000)})):[]};
+   if(ids.has(item.id))item.id=makeId();ids.add(item.id);return item;
+  });
+  const previous=stories;stories=stories.concat(normalized);try{persist();}catch(err){stories=previous;throw err;}
+  renderMyStories();$('backupFile').value='';alert('Backup berhasil dipulihkan. '+normalized.length+' cerita ditambahkan.');
+ }catch(e){console.error('Import backup gagal:',e);alert('File backup tidak valid, terlalu besar, atau ruang penyimpanan tidak cukup. Data lama tetap dipertahankan.');}
+});
+$('themeBtn').addEventListener('click',()=>{document.body.classList.toggle('dark');$('themeBtn').textContent=document.body.classList.contains('dark')?'☀️ Mode terang':'🌙 Mode gelap';try{localStorage.setItem('ruangCerita_theme',document.body.classList.contains('dark')?'dark':'light');}catch(err){console.warn('Preferensi tema tidak dapat disimpan.',err);}});
+let savedTheme='light';try{savedTheme=localStorage.getItem('ruangCerita_theme')||'light';}catch(err){}
+if(savedTheme==='dark'){document.body.classList.add('dark');$('themeBtn').textContent='☀️ Mode terang';}
+$('uploadFileBtn').addEventListener('click',async()=>{if(!currentWriter){openAuth('login');return;}
+ const file=$('storyFile').files[0];
+ if(!file){$('uploadStatus').textContent='Pilih file .txt atau .md terlebih dahulu.';return;}
+ if(!/\.(txt|md)$/i.test(file.name)){ $('uploadStatus').textContent='Format belum didukung. Gunakan file .txt atau .md.';return;}
+ try{
+   const content=(await file.text()).trim();
+   if(!content){$('uploadStatus').textContent='File cerita masih kosong.';return;}
+   const title=file.name.replace(/\.(txt|md)$/i,'').replace(/[_-]+/g,' ').trim()||'Cerita tanpa judul';
+   stories.push({id:makeId(),ownerId:currentWriter.id,title,author:currentWriter.name,genre:'Umum',favorite:false,published:true,content,updated:Date.now(),created:Date.now()});
+   persist();
+   renderMyStories();
+   $('storyFile').value='';
+   $('uploadStatus').textContent='File berhasil diunggah, tersimpan, dan sudah masuk ke Karya Saya serta Rak Pembaca.';
+ }catch(err){$('uploadStatus').textContent='File tidak bisa dibaca. Coba file .txt atau .md lain.';}
+});
+
+function saveWriters(){if(!writeStoredJSON(localStorage,WRITERS_KEY,writers))throw new Error('Akun gagal disimpan. Periksa ruang penyimpanan browser.');}
+async function passwordHash(pass,salt){
+ if(!globalThis.crypto?.subtle)throw new Error('Browser tidak mendukung pengamanan password. Gunakan browser terbaru melalui HTTPS atau localhost.');
+ if(salt&&!/^[a-f0-9]{32}$/i.test(salt))throw new Error('Data keamanan akun lokal rusak. Gunakan pemulihan akun Supabase setelah migrasi.');
+ const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveBits']);
+ const saltBytes=salt?Uint8Array.from(salt.match(/.{2}/g).map(x=>parseInt(x,16))):crypto.getRandomValues(new Uint8Array(16));
+ const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:saltBytes,iterations:210000,hash:'SHA-256'},material,256);
+ return {hash:[...new Uint8Array(bits)].map(x=>x.toString(16).padStart(2,'0')).join(''),salt:[...saltBytes].map(x=>x.toString(16).padStart(2,'0')).join('')};
+}
+async function legacyPasswordHash(pass){
+ const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(pass));
+ return [...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+function openAuth(mode='login'){
+ authMode=mode;$('authPanel').hidden=false;$('authMessage').textContent='';
+ $('authTitle').textContent=mode==='register'?'Daftar akun penulis':'Masuk sebagai penulis';
+ $('authDescription').textContent=mode==='register'?'Buat akun untuk mendapat ruang khusus menulis.':'Masuk untuk membuka ruang menulis dan mengelola karya.';
+ $('loginFields').hidden=mode==='register';$('registerFields').hidden=mode!=='register';
+ $('authSubmit').textContent=mode==='register'?'Buat akun':'Masuk';
+ $('authSwitchText').textContent=mode==='register'?'Sudah punya akun?':'Belum punya akun penulis?';
+ $('authSwitch').textContent=mode==='register'?'Masuk':'Daftar penulis';
+}
+function setTab(tab){
+ if(tab==='writer'&&!currentWriter){openAuth('login');return;}
+ document.body.classList.toggle('reader-mode',tab==='reader');document.body.classList.toggle('writer-mode',tab==='writer');
+ $('readerNav').classList.toggle('active',tab==='reader');$('writerNav').classList.toggle('active',tab==='writer');
+ if(tab==='writer')renderMyStories();window.scrollTo({top:0,behavior:'smooth'});
+}
+function renderWriterStatus(){
+ $('accountButtonLabel').textContent=currentWriter?currentWriter.name:(profile.name||'Pembaca');
+ $('avatarInitial').textContent=currentWriter?currentWriter.name.charAt(0).toUpperCase():((profile.name||'P').charAt(0).toUpperCase());
+ $('writerNav').textContent=currentWriter?'✎ Area Penulis':'✎ Masuk Penulis';
+ // Update hanya bagian status penulis. Jangan hapus formulir profil dengan innerHTML accountMenu.
+ $('accountMenuTitle').textContent=currentWriter?currentWriter.name:'Menu Akun';
+ $('accountMenuDescription').textContent=currentWriter?'Masuk sebagai penulis. Atur profil tampilan di bawah.':'Mode pembaca. Masuk atau daftar untuk menjadi penulis.';
+ $('profileStorageNote').textContent='Profil tampilan hanya tersimpan di browser ini, belum merupakan akun login online.';
+ $('writerAccountActions').innerHTML=currentWriter
+   ? '<div class="account-actions"><button id="logoutWriter" type="button">Keluar dari akun penulis</button></div>'
+   : '<div class="account-actions"><button id="menuLogin" type="button">Masuk penulis</button><button id="menuRegister" type="button" class="secondary">Daftar penulis</button></div>';
+ if($('logoutWriter'))$('logoutWriter').onclick=logoutWriter;
+ if($('menuLogin'))$('menuLogin').onclick=()=>openAuth('login');
+ if($('menuRegister'))$('menuRegister').onclick=()=>openAuth('register');
+}
+$('closeAccount').addEventListener('click',()=>{$('accountMenu').hidden=true;$('accountToggle').setAttribute('aria-expanded','false');});
+function renderMyStories(){
+ if(!currentWriter)return;
+ const mine=stories.filter(s=>s.ownerId===currentWriter.id).sort((a,b)=>(b.updated||b.created||0)-(a.updated||a.created||0));
+ $('myStories').innerHTML=mine.length?mine.map(s=>`<article class="my-work-item"><strong>${escapeHTML(s.title)}</strong><small>${escapeHTML(s.genre||'Umum')} · ${s.published===false?'Privat':'Tampil di Rak Pembaca'}</small><div class="actions"><button onclick="editStory('${s.id}')">Edit</button><button class="secondary" onclick="togglePublish('${s.id}')">${s.published===false?'Publikasikan':'Jadikan privat'}</button><button class="secondary" onclick="readStory('${s.id}')">Pratinjau</button><button class="delete" onclick="deleteStory('${s.id}')">Hapus</button></div></article>`).join(''):'<div class="empty">Belum ada karya. Mulai menulis cerita pertamamu.</div>';
+}
+window.togglePublish=id=>{if(!currentWriter)return;stories=stories.map(s=>s.id===id&&s.ownerId===currentWriter.id?{...s,published:s.published===false,updated:Date.now()}:s);persist();renderMyStories();};
+function logoutWriter(){currentWriter=null;try{sessionStorage.removeItem(SESSION_KEY);}catch(err){}$('accountMenu').hidden=true;renderWriterStatus();resetForm();setTab('reader');}
+$('readerNav').addEventListener('click',()=>setTab('reader'));
+$('writerNav').addEventListener('click',()=>currentWriter?setTab('writer'):openAuth('login'));
+$('authClose').addEventListener('click',()=>$('authPanel').hidden=true);
+$('authSwitch').addEventListener('click',()=>openAuth(authMode==='login'?'register':'login'));
+$('authSubmit').addEventListener('click',async()=>{
+ const msg=$('authMessage');msg.textContent='';
+ try{
+  if(authMode==='register'){
+   const name=$('registerName').value.trim(),email=$('registerEmail').value.trim().toLowerCase(),pass=$('registerPassword').value,confirm=$('registerConfirm').value;
+   if(!name||!email||!pass){msg.textContent='Semua kolom wajib diisi.';return;}
+   if(pass.length<8){msg.textContent='Password minimal 8 karakter.';return;}
+   if(pass!==confirm){msg.textContent='Konfirmasi password tidak sama.';return;}
+   if(writers.some(w=>w.email===email)){msg.textContent='Akun tersebut sudah terdaftar di browser ini.';return;}
+   const secured=await passwordHash(pass);
+   currentWriter={id:makeId(),name,email,passwordHash:secured.hash,passwordSalt:secured.salt};
+   writers.push(currentWriter);saveWriters();
+  }else{
+   const email=$('loginEmail').value.trim().toLowerCase(),pass=$('loginPassword').value;
+   const w=writers.find(x=>x.email===email);
+   if(!w){msg.textContent='Akun atau password salah.';return;}
+   if(w.passwordSalt){const checked=await passwordHash(pass,w.passwordSalt);if(checked.hash!==w.passwordHash){msg.textContent='Akun atau password salah.';return;}}
+   else{if(w.passwordHash!==await legacyPasswordHash(pass)){msg.textContent='Akun atau password salah.';return;}const upgraded=await passwordHash(pass);w.passwordHash=upgraded.hash;w.passwordSalt=upgraded.salt;saveWriters();}
+   currentWriter=w;
+  }
+  if(!writeStoredJSON(sessionStorage,SESSION_KEY,{id:currentWriter.id})){msg.textContent='Sesi masuk tidak dapat disimpan di browser ini. Coba aktifkan penyimpanan sesi.';return;}
+  $('authPanel').hidden=true;renderWriterStatus();setTab('writer');
+ }catch(err){msg.textContent=err.message||'Gagal memproses akun.';}
+});
+$('accountToggle').addEventListener('click',()=>{
+ const opening=$('accountMenu').hidden;$('accountMenu').hidden=!opening;
+ $('accountToggle').setAttribute('aria-expanded',String(opening));
+});
+document.addEventListener('click',e=>{
+ if(!$('accountMenu').hidden&&!$('accountMenu').contains(e.target)&&!$('accountToggle').contains(e.target)){
+  $('accountMenu').hidden=true;$('accountToggle').setAttribute('aria-expanded','false');
+ }
+});
+renderProfile();renderWriterStatus();setTab('reader');
+
+// Bersihkan contoh lama yang tidak lagi dipakai; katalog internet mengarah ke sumber penulis.
+const OLD_SAMPLE_ID='scribd-kisah-indonesia-ramayouh';
+stories=stories.filter(x=>x.id!==OLD_SAMPLE_ID && !String(x.id||'').startsWith('septa-romance-'));
+writeStoredJSON(localStorage,KEY,stories);
+
+// Cerita kedua: petualangan-misteri berlatar desa pesisir, berdiri sendiri dan tidak terkait Kisah Developer.
+const COAST_STORY_ID='scribd-peta-terakhir-teluk-sembilu';
+const COAST_CHAPTERS=[
+{title:`Bab 1 — Surat dari Rumah Panggung`,content:`Lila menerima surat itu pada hari ketika hujan turun tanpa jeda. Kertasnya kusam, sudutnya basah, dan tulisan tangan di bagian depan membuatnya berhenti bernapas sesaat: tulisan milik ayahnya, yang telah menghilang sebelas tahun lalu.
+
+Di dalam amplop hanya ada selembar peta kasar dan satu kalimat: “Kalau laut mulai mengambil jalan pulang, carilah pohon yang tumbuh dari air.”
+
+Lila pulang ke Desa Teluk Sembilu, tempat ia berjanji tidak akan kembali setelah pemakaman ibunya. Desa itu berubah. Jalan yang dulu ramai kini sebagian tergenang saat pasang, beberapa rumah berdiri di atas tiang lebih tinggi, dan perahu menjadi kendaraan paling dapat diandalkan di gang-gang tertentu.
+
+Di dermaga, seorang lelaki bernama Banyu menunggunya. Ia teman masa kecil Lila, kini menjadi guru sekaligus relawan kelompok penjaga pesisir.
+
+“Kau datang juga,” katanya.
+
+Lila menunjukkan peta itu. Wajah Banyu berubah ketika melihat tanda berbentuk lingkaran di dekat hutan bakau tua.
+
+“Dari mana kau dapat ini?”
+
+“Dari ayahku.”
+
+Banyu memandang laut. “Kalau begitu, ada sesuatu yang selama ini disembunyikan desa ini.”`},
+{title:`Bab 2 — Desa yang Berubah`,content:`Teluk Sembilu bukan lagi desa yang diingat Lila. Air asin merembes ke sumur-sumur dekat pantai. Tambak milik beberapa keluarga tak lagi menghasilkan seperti dulu, sementara warung-warung kecil berjuang bertahan ketika air pasang merendam jalan.
+
+Banyu mengajaknya berkeliling dengan perahu. Ia menunjukkan petak-petak bakau yang masih rapat dan bagian pantai yang kehilangan pelindung alaminya. Warga menanam bibit, tetapi tidak semua tempat cocok untuk ditanami. Mereka harus memahami arus, lumpur, dan jenis pantai, bukan sekadar menancapkan bibit sebanyak mungkin.
+
+Lila mendengar penjelasan itu dengan perasaan campur aduk. Ayahnya dulu seorang pemeta pesisir. Ia sering berkata bahwa garis pantai bukan garis yang diam, melainkan batas yang selalu berubah.
+
+Di balai desa, Pak Ranu, ketua kelompok nelayan, mengenali peta itu. Ia menolak menjelaskan lebih jauh.
+
+“Beberapa cerita sebaiknya dibiarkan tenggelam,” katanya.
+
+Namun Lila sudah terlalu jauh datang untuk pulang dengan tangan kosong.`},
+{title:`Bab 3 — Tanda di Akar Bakau`,content:`Pagi-pagi sekali, Lila dan Banyu menyusuri hutan bakau. Peta itu menandai sebuah tikungan sungai kecil yang hampir tertutup akar. Di sana mereka menemukan lempeng kuningan berkarat dengan ukiran angka dan lambang burung.
+
+Banyu membersihkan permukaannya. “Ini bukan tanda batas tambak. Ini seperti penanda survei.”
+
+Lila teringat alat-alat ayahnya: kompas tua, buku catatan tahan air, dan kamera yang selalu ia bawa. Dalam ingatannya, ayahnya pernah mengajarinya membaca arah angin dari gerak daun bakau.
+
+Mereka menemukan bekas patok lain, sebagian tertimbun lumpur. Jaraknya membentuk garis menuju bukit kecil di belakang desa. Lila memotret semuanya.
+
+Saat mereka hendak kembali, terdengar suara ranting patah. Seseorang berdiri di antara pepohonan, lalu menghilang sebelum wajahnya terlihat.
+
+Banyu tidak mengejar. “Sepertinya bukan cuma kita yang mencari sesuatu.”
+
+Lila menggenggam peta lebih erat.`},
+{title:`Bab 4 — Buku Catatan yang Hilang`,content:`Di rumah lama, Lila membongkar lemari ayahnya. Sebagian besar barang sudah dipindahkan, tetapi di balik papan lantai ia menemukan kotak kayu tipis. Kotak itu kosong, kecuali bekas debu berbentuk buku.
+
+Ia teringat sebuah buku lapangan bersampul biru yang dulu selalu dibawa ayahnya. Buku itu tidak pernah ditemukan setelah sang ayah menghilang.
+
+Banyu menghubungi seorang mantan penjaga mercusuar bernama Sari. Perempuan itu kini tinggal di rumah kecil dekat muara. Sari mengaku pernah melihat ayah Lila membawa buku biru ke mercusuar tua, beberapa hari sebelum ia lenyap.
+
+“Dia bilang ada orang yang ingin mengubah peta,” ujar Sari. “Bukan peta di kertas. Peta yang menentukan siapa boleh tinggal dan siapa harus pergi.”
+
+Lila merasakan kemarahan yang lama tertidur. Ia mulai curiga bahwa hilangnya ayahnya berkaitan dengan rencana pembangunan besar yang pernah ditolak warga.`},
+{title:`Bab 5 — Mercusuar Tanpa Cahaya`,content:`Mercusuar tua berdiri di ujung tanjung, cat putihnya mengelupas dan pintunya terkunci rantai. Banyu menemukan celah di sisi bangunan. Mereka masuk dengan senter dan langkah hati-hati.
+
+Di ruang bawah, Lila menemukan goresan angka pada dinding. Angka itu cocok dengan koordinat di peta. Di balik lemari besi yang berkarat terdapat gulungan kertas minyak, tetapi bagian tengahnya telah dipotong.
+
+Mereka juga menemukan kaset rekaman kecil. Suara ayah Lila terdengar pecah-pecah: ia menjelaskan bahwa peta itu menunjukkan jalur air lama, tempat aliran pasang bergerak sebelum beberapa tambak dan tanggul dibangun.
+
+Rekaman terputus sebelum penjelasan selesai.
+
+Tiba-tiba pintu besi di atas mereka terbanting. Seseorang mengunci mereka dari luar.
+
+Banyu memeriksa jendela sempit. “Kita harus keluar sebelum air pasang masuk ke ruang bawah.”
+
+Lila menyorot dinding. Di balik lumut ada tulisan kecil: “Jangan percaya salinan pertama.”`},
+{title:`Bab 6 — Nama di Balik Perusahaan`,content:`Mereka berhasil keluar melalui saluran ventilasi yang menghadap sisi bukit. Di luar, hujan mulai turun. Lila memutar rekaman itu berkali-kali, mencoba menangkap nama yang disebut ayahnya sebelum suara menghilang.
+
+Satu nama terdengar jelas: Samudra Raya, perusahaan yang kini menawarkan proyek wisata terpadu di sekitar Teluk Sembilu.
+
+Banyu mengaku kelompok warga pernah diminta menandatangani persetujuan pembangunan. Peta yang ditunjukkan perusahaan menyebut wilayah itu aman dari genangan dan tidak memiliki jalur air penting. Namun warga yang tinggal paling dekat dengan muara tahu kenyataannya berbeda.
+
+Lila menghubungi seorang jurnalis lokal, Dimas, teman kuliahnya. Ia meminta Dimas memeriksa dokumen publik tentang proyek tersebut.
+
+Sementara itu, Pak Ranu datang ke rumah Lila. Ia meminta mereka berhenti menyelidiki.
+
+“Ada orang-orang yang hidupnya bergantung pada proyek itu,” katanya. “Jangan membuat keadaan lebih sulit.”
+
+“Dan ada orang-orang yang rumahnya bisa hilang karena proyek itu,” jawab Lila.`},
+{title:`Bab 7 — Pasang Tertinggi`,content:`Malam berikutnya, air pasang datang lebih tinggi dari biasanya. Warga mengangkat barang ke tempat yang lebih tinggi. Banyu membantu anak-anak dan orang tua menuju balai desa, sementara Lila ikut membagikan lampu dan air bersih.
+
+Di tengah kesibukan itu, sebuah perahu kecil terlepas dari tambatannya dan menghantam jembatan kayu. Lila hampir terseret arus saat mencoba mengikatnya. Banyu menarik lengannya tepat waktu.
+
+Ketika keadaan mereda, mereka melihat bagian hutan bakau yang masih rapat menahan gelombang lebih baik dibanding area terbuka di dekat tambak kosong. Lila memahami bahwa peta ayahnya bukan sekadar bukti untuk memenangkan perdebatan. Peta itu bisa membantu warga merencanakan jalur evakuasi dan memulihkan kawasan yang tepat.
+
+Pak Ranu akhirnya bercerita bahwa ayah Lila pernah memperingatkan tentang aliran air yang tertutup. Ia takut jika informasi itu dibuka, konflik antarwarga akan pecah.
+
+Lila menjawab, “Menyembunyikannya tidak membuat air berhenti datang.”`},
+{title:`Bab 8 — Kesaksian dari Muara`,content:`Dimas tiba dengan kamera dan salinan dokumen. Ia menemukan bahwa peta proyek perusahaan menggunakan data lama. Garis pantai, jalur air, dan lokasi tambak tidak diperbarui setelah beberapa perubahan besar terjadi.
+
+Sari bersedia memberi kesaksian. Ia mengingat malam ketika ayah Lila datang ke mercusuar dengan pakaian basah dan tangan terluka. Ia tidak melihat siapa yang mengejarnya, tetapi ia menyimpan satu halaman catatan yang dititipkan kepadanya.
+
+Halaman itu berisi sketsa tiga saluran air dan daftar nama warga yang rumahnya paling berisiko. Di bagian bawah tertulis: “Jika peta ini hilang, tanyakan kepada orang yang menjaga pintu air.”
+
+Mereka mendatangi penjaga pintu air lama, seorang lelaki bernama Jaya. Awalnya ia menolak bicara. Setelah melihat tulisan tangan itu, ia menangis.
+
+“Ayahmu tidak kabur,” katanya. “Dia pergi mencari bukti terakhir.”`},
+{title:`Bab 9 — Rahasia Pak Ranu`,content:`Jaya mengungkap bahwa ayah Lila pernah menemukan salinan kontrak yang mengubah batas lahan secara sepihak. Ia hendak menyerahkan bukti itu kepada pemerintah kabupaten, tetapi sebelum sempat berangkat, ia dituduh mencuri dokumen dan menghilang.
+
+Pak Ranu akhirnya mengakui bahwa ia pernah menandatangani surat dukungan proyek. Ia melakukannya karena perusahaan menjanjikan pekerjaan dan perbaikan fasilitas desa. Ia tidak tahu bahwa peta yang menjadi lampiran surat telah diubah.
+
+“Aku takut mengakui kesalahan,” katanya. “Aku pikir kalau diam, semuanya bisa selesai sendiri.”
+
+Lila marah, tetapi ia juga melihat ketakutan di wajah lelaki tua itu. Banyak warga memang membutuhkan pekerjaan. Mereka tidak bisa diminta menolak pembangunan tanpa diberi pilihan lain.
+
+Banyu mengusulkan agar warga menyusun rencana yang melindungi pesisir sekaligus membuka mata pencaharian baru: perikanan yang lebih berkelanjutan, wisata edukasi, dan pengolahan hasil bakau tanpa merusak hutan.
+
+Untuk pertama kalinya, Pak Ranu bersedia membantu.`},
+{title:`Bab 10 — Peta yang Disusun Ulang`,content:`Dengan bantuan Dimas, Lila mengumpulkan foto udara, catatan pasang, kesaksian nelayan, dan halaman buku lapangan yang tersisa. Mereka menggambar ulang peta jalur air. Pekerjaan itu melelahkan; data lama tidak selalu cocok dengan keadaan sekarang.
+
+Seorang ahli pesisir dari universitas setempat datang setelah membaca laporan Dimas. Ia membantu warga memahami bahwa penanaman bakau harus disesuaikan dengan kondisi lokasi dan aliran air. Tidak semua garis pantai cocok untuk metode yang sama.
+
+Anak-anak muda desa membuat papan informasi sederhana. Para nelayan menandai jalur perahu saat pasang tinggi. Ibu-ibu menyusun rencana usaha olahan hasil laut agar keluarga tidak hanya bergantung pada satu sumber penghasilan.
+
+Lila mulai merasa bahwa ia tidak sedang mencari ayahnya saja. Ia sedang membantu desa menemukan kembali cara membaca tempat tinggal mereka.
+
+Namun, sebelum peta selesai, Dimas menerima pesan anonim: rapat persetujuan proyek akan dimajukan ke minggu depan.`},
+{title:`Bab 11 — Rapat di Balai Desa`,content:`Balai desa penuh sesak pada hari rapat. Perwakilan Samudra Raya datang membawa presentasi berwarna dan janji pembangunan. Mereka menyebut peta warga sebagai data yang tidak resmi.
+
+Lila berdiri dengan tangan gemetar. Ia menunjukkan perbandingan peta, rekaman ayahnya, dan kesaksian warga. Dimas menayangkan foto genangan serta lokasi rumah yang berulang kali terdampak pasang. Ahli pesisir menjelaskan keterbatasan data perusahaan dengan bahasa yang bisa dipahami warga.
+
+Pak Ranu maju setelahnya. Ia mengakui tanda tangannya pada surat dukungan dan meminta agar proses persetujuan ditunda sampai kajian diperbarui secara terbuka.
+
+Ruangan gaduh. Beberapa warga mendukung, sebagian lain khawatir kehilangan kesempatan kerja.
+
+Lila tidak meminta semua orang setuju dengannya. Ia hanya meminta keputusan dibuat dengan informasi yang benar dan suara warga yang terdampak didengar.
+
+Rapat ditunda. Untuk pertama kalinya, perusahaan tidak bisa melanjutkan rencana seolah desa itu tidak punya suara.`},
+{title:`Bab 12 — Jejak Terakhir Ayah`,content:`Setelah rapat, Jaya menyerahkan sebuah kunci kecil yang selama bertahun-tahun ia simpan. Kunci itu cocok dengan laci tersembunyi di mercusuar. Di dalamnya ada surat ayah Lila yang ditujukan kepadanya.
+
+Surat itu menjelaskan bahwa ia pergi ke kota untuk mengirim bukti kepada lembaga pemeriksa, tetapi kemudian memilih tinggal jauh karena mendapat ancaman. Ia tidak pernah berniat meninggalkan keluarganya. Ia hanya ingin memastikan bukti itu aman sebelum kembali.
+
+Surat tersebut tidak menyebut lokasi ayahnya sekarang. Hanya ada alamat sebuah rumah singgah di kota pelabuhan lain dan permintaan maaf yang ditulis berulang kali.
+
+Lila menangis tanpa suara. Selama sebelas tahun ia mengira ayahnya memilih pergi. Kini ia tahu bahwa kebenarannya lebih rumit, meski luka yang ditinggalkan tetap nyata.
+
+Banyu duduk di sampingnya tanpa memaksa bicara. Kadang, menemani seseorang berarti memberi ruang bagi air mata untuk selesai.`},
+{title:`Bab 13 — Keputusan di Ujung Tanjung`,content:`Lila dan Dimas menelusuri alamat rumah singgah itu. Mereka menemukan catatan lama, tetapi penghuninya sudah pindah bertahun-tahun lalu. Tidak ada jawaban pasti tentang keberadaan ayah Lila.
+
+Di desa, proses kajian ulang dimulai. Warga membentuk kelompok pemantau pesisir dan menyusun daftar kebutuhan yang harus dipenuhi sebelum proyek apa pun disetujui. Perusahaan akhirnya bersedia membuka dokumen teknis untuk ditinjau pihak independen.
+
+Tidak semua masalah selesai. Sebagian tambak tetap rusak, sebagian keluarga masih harus memperbaiki rumah, dan masa depan desa belum sepenuhnya aman. Tetapi warga kini punya peta yang lebih baik dan rencana yang mereka susun sendiri.
+
+Lila mendapat tawaran bekerja di kota, tetapi ia memutuskan tinggal beberapa bulan untuk membantu mendokumentasikan perubahan pesisir. Ia tidak tahu apakah itu akan menjadi rumah barunya. Untuk saat ini, ia ingin menyelesaikan sesuatu yang pernah dimulai ayahnya.`},
+{title:`Bab 14 — Pohon yang Tumbuh dari Air`,content:`Setahun kemudian, Lila berdiri di tepi jalur bakau bersama anak-anak sekolah. Mereka memasang penanda kecil pada bibit yang tumbuh di lokasi yang telah dipilih bersama warga dan pendamping ahli. Tidak semua bibit bertahan, tetapi mereka belajar mengganti yang gagal dan mencatat penyebabnya.
+
+Banyu datang membawa dua gelas teh hangat. Ia menyerahkan satu kepada Lila.
+
+“Jadi, kau akan tinggal?” tanyanya.
+
+“Belum tahu,” jawab Lila. “Tapi aku tidak akan pergi hanya karena takut mengingat masa lalu.”
+
+Mereka memandang muara. Perahu nelayan melintas perlahan, dan burung-burung kecil bergerak di antara akar. Desa itu belum pulih sepenuhnya, tetapi ia tidak lagi berjalan tanpa arah.
+
+Lila menyimpan surat ayahnya di dalam buku catatan baru. Di halaman terakhir, ia menulis: “Peta bukan janji bahwa kita bisa mengendalikan laut. Peta adalah cara untuk saling mengingatkan ke mana harus melangkah.”
+
+Angin membawa aroma lumpur dan daun muda. Untuk pertama kalinya setelah bertahun-tahun, Lila merasa rumah bukan hanya tempat yang ia tinggalkan. Rumah juga bisa menjadi sesuatu yang dipilih untuk dijaga.`}
+];
+const coastContent=COAST_CHAPTERS.map(ch=>ch.title+'\\n\\n'+ch.content).join('\\n\\n\\n');
+const coastExisting=stories.find(x=>x.id===COAST_STORY_ID);
+if(!coastExisting){
+ stories.push({id:COAST_STORY_ID,ownerId:'sample-author-narasi',title:'Peta Terakhir Teluk Sembilu',
+  author:'Aksara Senja',genre:'Misteri',ageRating:'13+',content:coastContent,chapters:COAST_CHAPTERS,
+  published:true,favorite:false,likes:0,readCount:0,ratings:[],comments:[],created:Date.now()+1,updated:Date.now()+1});
+}else{
+ coastExisting.title='Peta Terakhir Teluk Sembilu';coastExisting.author='Aksara Senja';
+ coastExisting.genre='Misteri';coastExisting.content=coastContent;coastExisting.chapters=COAST_CHAPTERS;
+ coastExisting.published=true;
+}
+writeStoredJSON(localStorage,KEY,stories);
+
+// Pembaca per bab untuk cerita berseri.
+let activeChapterIndex=0;
+const originalReadStory=window.readStory;
+window.readStory=id=>{
+ const story=stories.find(x=>x.id===id);
+ if(!story||!Array.isArray(story.chapters)||!story.chapters.length){originalReadStory(id);return;}
+ activeReaderId=id;story.readCount=(story.readCount||0)+1;story.lastRead=Date.now();persist();
+ $('readerTitle').textContent=story.title;
+ $('readerMeta').textContent=(story.author||'Penulis anonim')+' · '+(story.genre||'Umum')+' · '+story.chapters.length+' bab';
+ activeChapterIndex=0;
+ renderActiveChapter(story);
+ renderComments();renderRating();$('readerOverlay').hidden=false;
+};
+function renderActiveChapter(story){
+ const ch=story.chapters[activeChapterIndex];if(!ch)return;
+ $('readerContent').innerHTML=
+  '<div class="chapter-counter">Bab '+(activeChapterIndex+1)+' dari '+story.chapters.length+'</div>'+
+  '<h3 class="chapter-heading">'+escapeHTML(ch.title)+'</h3>'+
+  '<div class="chapter-body">'+escapeHTML(ch.content).replace(/\n/g,'<br><br>')+'</div>'+
+  '<div class="chapter-navigation"><button type="button" class="secondary" id="chapterPrev" '+(activeChapterIndex===0?'disabled':'')+'>← Bab sebelumnya</button>'+
+  '<button type="button" id="chapterNext" '+(activeChapterIndex===story.chapters.length-1?'disabled':'')+'>'+(activeChapterIndex===story.chapters.length-1?'Cerita selesai':'Bab berikutnya →')+'</button></div>';
+ $('chapterPrev').onclick=()=>{if(activeChapterIndex>0){activeChapterIndex--;renderActiveChapter(story);$('readerContent').scrollIntoView({behavior:'smooth',block:'start'});}};
+ $('chapterNext').onclick=()=>{if(activeChapterIndex<story.chapters.length-1){activeChapterIndex++;renderActiveChapter(story);$('readerContent').scrollIntoView({behavior:'smooth',block:'start'});}};
+}
+
+updateLiveWords();
+
+const DRAFT_KEY='scribdUmum_draft_v1';
+function draftKey(){return DRAFT_KEY+'_'+(currentWriter?.id||'guest');}
+let draftSaveHandle=null;
+function saveDraftLocally(){
+ if(editingId)return;
+ const draft={title:$('title').value,author:$('author').value,genre:$('genre').value,content:$('content').value,savedAt:Date.now()};
+ try{localStorage.setItem(draftKey(),JSON.stringify(draft));$('draftStatus').textContent='Draf otomatis tersimpan di browser ini.';}
+ catch(e){$('draftStatus').textContent='Penyimpanan otomatis tidak tersedia di browser ini.';}
+}
+['title','author','genre','content'].forEach(id=>$(id).addEventListener('input',saveDraftLocally));
+function restoreLocalDraft(){
+ try{
+  const d=JSON.parse(localStorage.getItem(draftKey())||'null');
+  if(!d||!d.content)return;
+  if(!$('title').value&&!$('content').value){
+   $('title').value=d.title||'';$('author').value=d.author||'';$('genre').value=d.genre||'Umum';$('content').value=d.content||'';
+   updateLiveWords();$('draftStatus').textContent='Draf terakhir dipulihkan dari browser ini.';
+  }
+ }catch(e){}
+}
+
+restoreLocalDraft();
+render();
+</script>
+</body>
+</html>
